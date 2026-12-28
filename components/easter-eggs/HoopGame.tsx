@@ -139,6 +139,12 @@ const HoopGame = () => {
     // Returns the direction of the push, or nothing when they don't touch.
     const pushOffStone = (): Point | undefined => {
         const dx = ball.x - stone.x
+        // The ball doesn't fit between the wall and the stone, so there it stays on top and rolls back out
+        if (dx < 0 && stone.x - stone.half < radius * 2) {
+            if (ball.y + radius <= stone.top) return
+            ball = { x: ball.x, y: stone.top - radius }
+            return { x: 0, y: -1 }
+        }
         const roundY = stone.top + stone.half
         if (ball.y < roundY) {
             const dy = ball.y - roundY
@@ -169,7 +175,7 @@ const HoopGame = () => {
         // The stone is much lower than the ball, which would hop over it instead of bouncing back
         if (isSideHit) velocity.x = Math.sign(normal.x) * Math.max(back, velocity.x * normal.x)
         // Keeps the ball from balancing on the top
-        if (Math.abs(normal.x) < 0.1) velocity.x += normal.x < 0 ? -40 : 40
+        if (Math.abs(normal.x) < 0.1 && Math.abs(velocity.x) < 60) velocity.x = normal.x < 0 ? -60 : 60
         if (speed < -120) wobble(stoneElement)
     }
 
@@ -407,8 +413,7 @@ const HoopGame = () => {
         </main>
 
         <div ref={floorRef} className='relative flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700'>
-            {/* far enough from the wall for the ball to fit in between */}
-            <Tombstone ref={stoneRef} className='absolute left-[max(48px,9vw)] bottom-[60%]' />
+            <Tombstone ref={stoneRef} className='absolute left-[max(24px,5vw)] bottom-[80%]' />
         </div>
         <div ref={shadowRef} aria-hidden className='invisible absolute left-0 top-0 rounded-[50%] bg-black pointer-events-none' />
         {/* before: makes the ball easier to grab on small screens */}
