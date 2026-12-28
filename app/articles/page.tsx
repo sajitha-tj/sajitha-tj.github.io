@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { FiArrowUpRight } from 'react-icons/fi'
+import Link from 'next/link'
+import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
 import Footer from '@/components/Footer'
-import SiteNav from '@/components/SiteNav'
 import { formatDate, getArticles, groupByReadingList } from '@/lib/articles'
 import { getData } from '@/lib/data'
 
@@ -18,7 +18,9 @@ export default async function ArticlesPage() {
   return (
     <>
       <header className='page-gutter bg-black text-white pt-5 pb-14'>
-        <SiteNav />
+        <Link href='/' className='inline-flex items-center gap-2 py-2.5 font-semibold hover:text-brand transition-colors duration-100'>
+          <FiArrowLeft aria-hidden /> Back to home
+        </Link>
         <h1 className='font-archivo display-heading section-title mt-16'>Articles</h1>
       </header>
       <main className='page-gutter section-padding bg-white font-archivo text-[17px] leading-normal text-ink'>

@@ -1,5 +1,4 @@
 import React from 'react'
-import SiteNav from './SiteNav'
 import { BackgroundBeams } from './ui/background-beams'
 import { FaBehance, FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa6'
 import { LuMail } from 'react-icons/lu'
@@ -11,8 +10,7 @@ const Hero = () => {
   const socialLinks = links.filter(({ label }) => icons[label])
 
   return (
-    <header className='page-gutter w-full h-screen min-h-[560px] bg-black text-white pt-5 pb-20 relative overflow-hidden flex flex-col'>
-        <SiteNav />
+    <header className='page-gutter w-full h-screen min-h-[560px] bg-black text-white py-20 relative overflow-hidden flex flex-col'>
         <div className='flex-1 flex flex-col justify-center items-center md:items-start relative z-10'>
             <h1 className='text-[clamp(36px,4.7vw,60px)] leading-[1.32] tracking-wide text-center md:text-left font-bold'>
                 Hey There! I&#39;m <br />
