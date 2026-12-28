@@ -77,7 +77,7 @@ const BrokenKey = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4 }}
-                    className='px-4 py-2 rounded-lg border border-neutral-600 bg-ink text-white text-sm whitespace-pre-wrap'
+                    className='px-2.5 py-1 rounded-md border border-neutral-600 bg-ink text-white text-xs whitespace-pre-wrap'
                 >
                     {/* the gaps are the missing letters */}
                     {note === 'missing' ? 'Dear fr ends, you can stop laugh ng now.' : 'Finally got a new keyboard.'}
