@@ -1,5 +1,6 @@
 import React from 'react'
 import { BackgroundBeams } from './ui/background-beams'
+import SecretName from './easter-eggs/SecretName'
 import { FaBehance, FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa6'
 import { LuMail } from 'react-icons/lu'
 import type { IconType } from 'react-icons'
@@ -14,7 +15,7 @@ const Hero = () => {
         <div className='flex-1 flex flex-col justify-center items-center md:items-start relative z-10'>
             <h1 className='text-[clamp(36px,4.7vw,60px)] leading-[1.32] tracking-wide text-center md:text-left font-bold'>
                 Hey There! I&#39;m <br />
-                <span className='text-brand'>{name}</span>
+                <SecretName>{name}</SecretName>
             </h1>
             <p className='uppercase tracking-widest text-[13px] mt-3 text-center md:text-left leading-normal'>
                 {tagline}
