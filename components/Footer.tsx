@@ -3,7 +3,7 @@ import React from 'react'
 const Footer = () => {
   return (
     <footer id='contact' className='page-gutter bg-brand text-ink font-archivo pt-[clamp(56px,6vw,88px)] pb-10'>
-        <h2 className='display-heading text-[clamp(48px,9vw,132px)]'>
+        <h2 className='display-heading text-[clamp(48px,7.2vw,104px)]'>
             Let&apos;s connect and build something amazing together.
         </h2>
         <div className='flex flex-wrap gap-x-8 gap-y-2 mt-12 text-xl font-bold'>

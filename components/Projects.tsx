@@ -48,7 +48,7 @@ const Projects = () => {
   return (
     <section id='projects' className='page-gutter section-padding bg-ink text-white'>
       <h2 className='display-heading section-title'>Projects</h2>
-      <div className='grid lg:grid-cols-[1.25fr_1fr] gap-x-14 gap-y-10 mt-9 items-start'>
+      <div className='grid lg:grid-cols-[1.25fr_1fr] gap-x-10 gap-y-10 mt-9 items-start'>
         {/* preview */}
         <div className='min-w-0'>
           <div ref={previewRef} className='relative aspect-[16/10] overflow-hidden bg-ink scroll-mt-5'>
@@ -68,8 +68,8 @@ const Projects = () => {
             ))}
           </div>
           <div aria-live='polite' className='flex flex-col sm:flex-row gap-x-8 gap-y-5 mt-6 sm:min-h-[170px]'>
-            <p className='sm:flex-[2] min-w-0 text-xl leading-snug'>{selected.description}</p>
-            <div className='sm:flex-1 min-w-[170px]'>
+            <p className='flex-1 min-w-0 text-xl leading-snug'>{selected.description}</p>
+            <div className='sm:flex-none'>
               <p className='text-neutral-300'>{selected.tech}</p>
               <a
                 href={selected.link}
@@ -97,7 +97,7 @@ const Projects = () => {
                   project.id === selected.id && 'bg-brand text-ink'
                 )}
               >
-                <span className='text-[clamp(21px,2vw,27px)] leading-[1.15] font-bold min-w-0'>{project.name}</span>
+                <span className='text-[clamp(20px,1.7vw,24px)] leading-[1.15] font-bold min-w-0'>{project.name}</span>
                 <span className='flex-none text-base'>{project.category}</span>
               </button>
             </li>

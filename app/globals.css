@@ -9,10 +9,10 @@
 }
 
 @layer components {
-    /* Side padding shared by every section below the hero.
-       Content stops growing at 1600px on very wide screens. */
+    /* Side padding shared by every section, so their left edges line up.
+       Content stops growing at 1120px on wide screens. */
     .page-gutter {
-        padding-inline: max(20px, 4vw, calc((100% - 1600px) / 2));
+        padding-inline: max(20px, calc(19vw - 83px), calc((100% - 1120px) / 2));
     }
 
     .section-padding {
@@ -29,6 +29,6 @@
     }
 
     .section-title {
-        font-size: clamp(64px, 10vw, 140px);
+        font-size: clamp(64px, 9vw, 120px);
     }
 }
