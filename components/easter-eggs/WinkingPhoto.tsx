@@ -25,7 +25,7 @@ const SPARKLES = Array.from({ length: SPARKLE_COUNT }, (_, i) => {
     }
 })
 
-// Easter egg: five quick clicks turn the photo into the face from the site's icon, which puts on its glasses and winks
+// Easter egg: five quick clicks turn the photo into the face from the site's icon, which winks
 const WinkingPhoto = ({ src, alt, className }: { src: string; alt: string; className?: string }) => {
   const [showFace, setShowFace] = useState(false)
   // Goes up with every change, so that the sparkles start again
@@ -56,10 +56,6 @@ const WinkingPhoto = ({ src, alt, className }: { src: string; alt: string; class
         ? { scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 170, damping: 13, delay: 0.38 } }
         : { scale: 0, rotate: 20, transition: { duration: 0.35, ease: [0.6, -0.3, 0.8, 0.3] } }
 
-  const glasses = isCalm || showFace
-    ? { y: 0, fillOpacity: 1, transition: { type: 'spring', stiffness: 210, damping: 14, delay: isCalm ? 0 : 0.85 } }
-    : { y: -13, fillOpacity: 0, transition: { delay: 0.35, duration: 0 } }
-
   // Twinkles next to the glasses with the second wink
   const twinkle = showFace
     ? { scale: [0, 1, 0], rotate: [0, 45, 90], transition: { delay: 2.85, duration: 0.65 } }
@@ -84,7 +80,7 @@ const WinkingPhoto = ({ src, alt, className }: { src: string; alt: string; class
                 <circle cx='9' cy='22.6' r='1.3' />
                 <circle cx='23' cy='22.6' r='1.3' className='wink-open' />
                 <path d='M21.2 23.2Q23 21.2 24.8 23.2' className='wink-closed fill-none stroke-ink' strokeWidth='0.9' strokeLinecap='round' />
-                <motion.path d={FACE_GLASSES} fillRule='evenodd' initial={false} animate={glasses} />
+                <path d={FACE_GLASSES} fillRule='evenodd' />
                 <g transform='translate(30.5 17.5) scale(1.8)'>
                     <motion.path d={STAR} initial={false} animate={twinkle} className='fill-white' />
                 </g>
