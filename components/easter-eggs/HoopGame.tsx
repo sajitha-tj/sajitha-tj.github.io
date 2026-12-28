@@ -1,5 +1,6 @@
 "use client";
 
+import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Tombstone, { wobble } from './Tombstone'
@@ -409,7 +410,7 @@ const HoopGame = () => {
                 4
             </h1>
             <p className='mt-6 sm:mt-8 font-bold text-2xl sm:text-3xl'>Page Not Found!</p>
-            <a href='/' className='mt-4 text-xs tracking-wider uppercase px-4 py-2 rounded border hover:bg-brand hover:text-ink transition-colors duration-200'>Back to Home</a>
+            <Link href='/' className='mt-4 text-xs tracking-wider uppercase px-4 py-2 rounded border hover:bg-brand hover:text-ink transition-colors duration-200'>Back to Home</Link>
         </main>
 
         <div ref={floorRef} className='relative flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700'>
