@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 // Lengths marked "em" are relative to the font size of the 404, so the game grows with it
-const BALL_RADIUS_EM = 0.14
-const MIN_BALL_RADIUS = 18
+const BALL_RADIUS_EM = 0.115
+const MIN_BALL_RADIUS = 16
 const RIM = { above: 0.17, radiusX: 0.3, radiusY: 0.07 } // em, "above" is the distance to the middle of the 0
 const NET_HEIGHT = 0.36 // em
 
@@ -353,7 +353,7 @@ const HoopGame = () => {
             <a href='/' className='mt-4 text-xs tracking-wider uppercase px-4 py-2 rounded border hover:bg-brand hover:text-ink transition-colors duration-200'>Back to Home</a>
         </main>
 
-        <div ref={floorRef} aria-hidden className='flex-none h-[max(64px,13svh)] bg-neutral-900 border-t border-neutral-700' />
+        <div ref={floorRef} aria-hidden className='flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700' />
         <div ref={shadowRef} aria-hidden className='invisible absolute left-0 top-0 rounded-[50%] bg-black pointer-events-none' />
         {/* before: makes the ball easier to grab on small screens */}
         <div
@@ -380,13 +380,15 @@ const RIM_Y = RIM.radiusY * 100
 const NET_ROWS = 4
 const NET_STRINGS = 6
 
-// Criss-cross strings that get closer together towards the bottom
-function netPath(side: 1 | -1) {
+// Criss-cross strings that get closer together towards the bottom. The top always stays on the rim:
+// length and width only change the net below it.
+function netPath(side: 1 | -1, length = 1, width = 1) {
     const point = (string: number, row: number) => {
-        const radius = 1 - 0.42 * (row / NET_ROWS) ** 0.7
+        const depth = row / NET_ROWS
+        const radius = (1 - 0.42 * depth ** 0.7) * (1 + (width - 1) * depth)
         const turn = Math.PI * (string / NET_STRINGS)
         const x = -Math.cos(turn) * RIM_X * radius
-        const y = side * Math.sin(turn) * RIM_Y * radius + (row / NET_ROWS) * NET_HEIGHT * 100
+        const y = side * Math.sin(turn) * RIM_Y * radius + depth * NET_HEIGHT * 100 * length
         return `${x.toFixed(1)} ${y.toFixed(1)}`
     }
     const strings: string[] = []
@@ -405,7 +407,14 @@ function netPath(side: 1 | -1) {
     return strings.join('')
 }
 
-const NET = { front: netPath(1), back: netPath(-1) }
+const netShapes = (side: 1 | -1) => ({
+    folded: netPath(side, 0),
+    rest: netPath(side),
+    // Stretches as the ball goes through, then springs back
+    swish: [[1, 1], [1.25, 0.8], [0.88, 1.12], [1.06, 0.95], [1, 1]].map(([length, width]) => netPath(side, length, width)),
+})
+
+const NET = { front: netShapes(1), back: netShapes(-1) }
 
 const HoopHalf = ({ part, swishes }: { part: 'front' | 'back'; swishes: number }) => (
     <motion.svg
@@ -418,32 +427,25 @@ const HoopHalf = ({ part, swishes }: { part: 'front' | 'back'; swishes: number }
         style={{ top: `calc(50% - ${RIM.above + 0.2}em)`, transformOrigin: '50% 28.6%', zIndex: part === 'front' ? 30 : 10 }}
         className='absolute left-1/2 -ml-[0.5em] w-[1em] h-[0.7em] overflow-visible pointer-events-none'
     >
-        <motion.g
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ delay: 0.3, type: 'spring', stiffness: 160, damping: 12 }}
-            style={{ transformBox: 'view-box', originX: '50%', originY: '28.6%' }}
-        >
-            <motion.path
-                key={swishes}
-                d={NET[part]}
-                fill='none'
-                stroke='white'
-                strokeWidth='1.1'
-                strokeLinejoin='round'
-                opacity={part === 'front' ? 0.95 : 0.4}
-                initial={false}
-                animate={swishes ? { scaleY: [1, 1.22, 0.92, 1.05, 1], scaleX: [1, 0.9, 1.05, 0.98, 1] } : undefined}
-                transition={{ duration: 0.6 }}
-                style={{ transformBox: 'view-box', originX: '50%', originY: '28.6%' }}
-            />
-        </motion.g>
+        {/* The key makes the swish start again with every basket */}
+        <motion.path
+            key={swishes}
+            fill='none'
+            stroke='white'
+            strokeWidth='1.1'
+            strokeLinejoin='round'
+            opacity={part === 'front' ? 0.95 : 0.4}
+            initial={{ d: swishes ? NET[part].rest : NET[part].folded }}
+            animate={{ d: swishes ? NET[part].swish : NET[part].rest }}
+            transition={swishes ? { duration: 0.6 } : { delay: 0.3, duration: 0.3, ease: 'easeOut' }}
+        />
         <path
             d={`M${-RIM_X} 0A${RIM_X} ${RIM_Y} 0 0 ${part === 'front' ? 0 : 1} ${RIM_X} 0`}
             fill='none'
             stroke={part === 'front' ? YELLOW : DARK_YELLOW}
             strokeWidth='4'
-            strokeLinecap='round'
+            // Only the back half gets round ends, which close the joint from behind
+            strokeLinecap={part === 'front' ? 'butt' : 'round'}
         />
     </motion.svg>
 )
