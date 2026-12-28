@@ -1,0 +1,308 @@
+# The content of the site comes from this file: your details, projects, resume and articles.
+#
+# How to edit it:
+# - Keep the indentation (spaces, not tabs). Copy an existing entry to add a new one.
+# - Things appear on the site in the order they have here.
+# - Put a value in "double quotes" if it contains a colon followed by a space.
+# - Text under ">-" can run over several lines. It is joined into one paragraph.
+#
+# If something is wrong or missing, the site won't build and the error says where.
+
+name: Sajitha Jayawickrama
+tagline: Designer | Developer
+
+# What search engines and link previews show
+seo:
+  description: >-
+    Hey! I'm Sajitha Jayawickrama, a software engineer at Choreo Labs focusing on
+    agentic identities, a graphic designer and a Computer Science & Engineering graduate
+    of the University of Moratuwa. This is my personal portfolio showcasing projects and
+    achievements.
+  articlesDescription: >-
+    Articles by Sajitha Jayawickrama on agentic identity, authentication, software
+    development and design.
+
+# Shown as icons at the top of the page and as text links at the bottom.
+# Icons exist for: GitHub, LinkedIn, Behance, Medium, Email.
+# A link with any other label is only shown at the bottom.
+links:
+  - label: GitHub
+    url: https://github.com/sajitha-tj/
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/sajitha-tj/
+  - label: Behance
+    url: https://www.behance.net/sajitha_jayawickrama
+  - label: Medium
+    url: https://medium.com/@sajitha-tj
+  - label: Email
+    url: mailto:sajitha.21@cse.mrt.ac.lk
+
+about:
+  photo: /images/my-photo.jpg
+  text: >-
+    I graduated from the University of Moratuwa with a First Class in Computer Science &
+    Engineering, and I now work as a software engineer at Choreo Labs, focusing on agentic
+    identities. I bring a well-rounded skill set across web and software development,
+    complemented by my creative side as a graphic designer. I enjoy blending
+    technical expertise with creativity to tackle complex challenges, and I never stop
+    learning.
+  # The two facts under the text. Icons: work, degree
+  highlights:
+    - icon: work
+      title: Software Engineer
+      place: Choreo Labs
+    - icon: degree
+      title: BSc (Hons) in Engineering (CSE)
+      place: University of Moratuwa
+
+# image: a file inside the "public" folder
+# showWholeImage: add "true" for screenshots that shouldn't be cropped
+projects:
+  - name: PosturePulse
+    category: Web
+    tech: React, JavaScript
+    link: https://github.com/TeamRedshifts/posture-pulse-frontend
+    image: /images/projects/posturepulse-image.png
+    description: >-
+      An AI-based physiotherapy assistant that provides real-time feedback and
+      personalized exercise programs to help users improve their posture and alleviate
+      pain.
+
+  - name: Stride Mobile App UI
+    category: Design
+    tech: Figma
+    link: https://www.behance.net/gallery/203682013/Stride-TechTriathlon-2023-1st-Runners-Up
+    image: /images/projects/stride-image.png
+    description: >-
+      A mobile-first solution simplifying interplanetary travel booking. Team
+      BrainLeftException's entry for TechTriathlon 2023, securing 1st runners-up
+      position.
+
+  - name: HRM-Portal
+    category: Web
+    tech: React, MUI, JavaScript
+    link: https://github.com/DBMS-group-11/HRM-Portal/
+    image: /images/projects/hrmportal-image.png
+    description: >-
+      A Human Resource Management System designed to streamline employee data
+      management, leave tracking, and reporting for organizations.
+
+  - name: MoraXtreme Flyer Designs
+    category: Design
+    tech: Photoshop
+    link: https://www.behance.net/gallery/186386099/Moraxtreme-Flyer-Designs
+    image: /images/projects/moraxtreme-image.png
+    description: >-
+      Flyers for Moraxtreme, a competition organized by the IEEE Computer Society
+      student branch at University of Moratuwa.
+
+  - name: Shellify
+    category: Software
+    tech: Python
+    link: https://github.com/sajitha-tj/shellify
+    image: /images/projects/shellify-image.png
+    showWholeImage: true
+    description: >-
+      A terminal-based application that lets you download and play Spotify playlists
+      and albums directly from your terminal.
+
+  - name: theOWL
+    category: Scripts
+    tech: Bash
+    link: https://github.com/sajitha-tj/theOWL
+    image: /images/projects/theOWL-image.png
+    showWholeImage: true
+    description: >-
+      A bash script designed to help ensure continued access to a Linux-based target
+      system by establishing multiple backdoor mechanisms.
+
+  - name: Manaru Logo Designs
+    category: Design
+    tech: Photoshop, Illustrator
+    link: https://www.behance.net/gallery/195706909/MANARUU-Logo-Design
+    image: /images/projects/manaru-image.png
+    description: >-
+      Manaruu's identity through the logo design, where the Sinhala letter ‘ම’
+      intertwines with modern photography.
+
+  - name: Hotel Reservation System
+    category: Software
+    tech: Java
+    link: https://github.com/sajitha-tj/Hotel-Reservation-System
+    image: /images/projects/hotel-management-image.png
+    description: >-
+      Registers new guests, reserves rooms for them and calculates the bill on
+      check-out. Hotel crew can log in to make changes.
+
+  - name: B'Day Post Generator
+    category: Scripts
+    tech: Python
+    link: https://github.com/sajitha-tj/b-day-post-generator
+    image: /images/projects/bdaypost-image.png
+    description: >-
+      A simple Python program used to generate birthday wish flyers for the members of
+      Sasnaka Sansada.
+
+resume:
+  experience:
+    - company: Choreo Labs (formerly WSO2)
+      role: Software Engineer
+      period: Jul 2026 - Present
+
+    - company: University of Moratuwa
+      role: Teaching Assistant, Computer Networks (Part-time)
+      period: Jan 2026 - Jun 2026
+
+    - company: Concolabs
+      role: Software Engineer (Part-time)
+      period: Jun 2025 - Dec 2025
+
+    - company: University of Moratuwa
+      role: Teaching Assistant, Data Communication and Networking (Part-time)
+      period: Jul 2025 - Oct 2025
+
+    - company: WSO2
+      role: Software Engineer Intern
+      period: Dec 2024 - May 2025
+
+  education:
+    - degree: BSc (Hons) in Engineering in Computer Science & Engineering, First Class
+      school: University of Moratuwa
+
+    - degree: G.C.E. Advanced Level
+      school: Mahinda College - Galle
+
+  awards:
+    - title: 2nd Runners Up, Bashaway
+      organizer: SLIIT FOSS Community
+      year: 2024
+
+    - title: 2nd Runners Up, Brainstorm
+      organizer: IEEE EMBS of UoM
+      year: 2024
+
+    - title: Runners Up, TechTriathlon
+      organizer: Rootcode Sri Lanka
+      year: 2023
+
+    - title: Best Responsive Team, Genesiz
+      organizer: ERIC KDU
+      year: 2023
+
+    - title: Semifinalist, HackX
+      organizer: University of Kelaniya
+      year: 2022
+
+  skills:
+    - name: Programming languages
+      items: Python, Java, Javascript, HTML, CSS, C++
+
+    - name: Web development
+      items: React.js, Next.js, TailwindCSS, Bootstrap
+
+    - name: Cybersecurity tools
+      items: Nmap, Burp Suite, Wireshark, Hydra, etc.
+
+    - name: Graphic design
+      items: Adobe Photoshop, Adobe Illustrator, Figma
+
+  # link: the page where the certificate can be verified. Leave it out if there isn't one.
+  certifications:
+    - name: "Connect and Protect: Networks and Network Security"
+      issuer: Google (Coursera)
+      link: https://coursera.org/verify/RMHSS783AG2N
+
+    - name: "Play It Safe: Manage Security Risks"
+      issuer: Google (Coursera)
+      link: https://www.coursera.org/verify/RNFFXY7SR7R5
+
+    - name: Foundations of Cybersecurity
+      issuer: Google (Coursera)
+      link: https://www.coursera.org/verify/7J5HUKUZ2YHS
+
+    - name: Javascript (Intermediate)
+      issuer: HackerRank
+      link: https://www.hackerrank.com/certificates/39d9442fde83
+
+    - name: Python (Basic)
+      issuer: HackerRank
+      link: https://www.hackerrank.com/certificates/001140af2c0c
+
+    - name: Comprehensive Master Java Developer
+      issuer: Institute of Java & Software Engineering (IJSE)
+
+articles:
+  # New articles are read from this feed each time the site is built.
+  feed: https://medium.com/feed/@sajitha-tj
+
+  # The headings on the articles page. A new article from the feed goes into the first
+  # list that has one of its Medium tags, or into "More articles" if none match.
+  readingLists:
+    - title: Agentic identity
+      tags: [agentic-identity, agent-identity, ai-agent, ai-agents, agents, agentic-ai]
+
+    - title: Identity and access
+      tags: [identity, iam, identity-management, authentication, authorization, oauth, oauth2, oidc]
+
+    - title: Cybersecurity
+      tags: [cybersecurity, security, hacking, ethical-hacking, tryhackme, ctf, penetration-testing]
+
+    - title: Building software
+      tags: [software-development, software-engineering, programming, web-development, developer, golang, python, java, javascript, ballerina, algorithms, data-structures]
+
+    - title: Design and creative thinking
+      tags: [design, design-thinking, graphic-design, ui-design, ux, creativity, thinking]
+
+  # Articles listed here always show, even when Medium can't be reached or they are too old
+  # for the feed. What you write here is used instead of what the feed says, so add an
+  # article here to choose its reading list yourself.
+  saved:
+    - title: Stop Lending User Tokens to AI Agents. They Need Their Own Identity
+      link: https://medium.com/@sajitha-tj/stop-lending-user-tokens-to-ai-agents-they-need-their-own-identity-8bec11fe890a
+      date: 2026-12-13
+      list: Agentic identity
+
+    - title: Building Your Own Light-weight Security Token Service (STS)
+      link: https://medium.com/@sajitha-tj/building-your-own-light-weight-security-token-service-sts-54b91c692294
+      date: 2025-11-29
+      list: Identity and access
+
+    - title: Simplifying Web Application Security with Choreo Managed Authentication
+      link: https://medium.com/@sajitha-tj/simplifying-web-application-security-with-choreo-managed-authentication-89b8c2615251
+      date: 2025-05-22
+      list: Identity and access
+
+    - title: "Integrating HubSpot CRM Lists with Ballerina: A Developer’s Guide"
+      link: https://medium.com/@sajitha-tj/integrating-hubspot-crm-lists-with-ballerina-a-developers-guide-8d9e1bfb1bfa
+      date: 2025-01-27
+      list: Building software
+
+    - title: "Publisher: TryHackMe Writeup"
+      link: https://medium.com/@sajitha-tj/publisher-tryhackme-writeup-68ca48ef68a0
+      date: 2024-07-04
+      list: Cybersecurity
+
+    - title: "Madness: TryHackMe Writeup"
+      link: https://medium.com/@sajitha-tj/madness-tryhackme-writeup-83d7717fec60
+      date: 2024-06-30
+      list: Cybersecurity
+
+    - title: Laying the Groundwork for Cybersecurity
+      link: https://medium.com/@sajitha-tj/laying-the-groundwork-for-cybersecurity-fd76f503299e
+      date: 2024-06-25
+      list: Cybersecurity
+
+    - title: "Unleashing Creativity: The Power of Design Thinking"
+      link: https://medium.com/@sajitha-tj/unleashing-creativity-the-power-of-design-thinking-508c58d102f8
+      date: 2023-05-27
+      list: Design and creative thinking
+
+    - title: How to think out of the box?
+      link: https://medium.com/@sajitha-tj/how-to-think-out-of-the-box-53fe8c629b7d
+      date: 2023-05-22
+      list: Design and creative thinking
+
+    - title: "Simplifying Algorithmic Efficiency: An Introduction to Complexity and Asymptotic Analysis"
+      link: https://medium.com/@sajitha-tj/simplifying-algorithmic-efficiency-an-introduction-to-complexity-and-asymptotic-analysis-85823dc9e98d
+      date: 2023-04-11
+      list: Building software

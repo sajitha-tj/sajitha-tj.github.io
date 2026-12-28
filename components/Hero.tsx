@@ -1,42 +1,55 @@
 import React from 'react'
 import { BackgroundBeams } from './ui/background-beams'
-import { FaBehance, FaGithub, FaLinkedin } from 'react-icons/fa6'
+import SecretName from './easter-eggs/SecretName'
+import { FaBehance, FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa6'
 import { LuMail } from 'react-icons/lu'
+import type { IconType } from 'react-icons'
+import { getData } from '@/lib/data'
 
 const Hero = () => {
+  const { name, tagline, links } = getData()
+  const socialLinks = links.filter(({ label }) => icons[label])
+
   return (
-    <div className='w-full h-screen bg-black text-white pt-36 md:px-40 px-10 pb-20 relative overflow-hidden'>
-        <div className='pt-[22vh] md:pt-36 flex flex-col items-center md:items-start relative z-10'>
-            <div className='text-4xl md:text-6xl leading-tight md:leading-snug tracking-wide text-center md:text-left font-bold'>
-                <h1>Hey There! I&#39;m</h1>
-                <h1 className='text-violet-300'>Sajitha Jayawickrama</h1>
-            </div>
-            <div>
-                <p className='uppercase tracking-widest text-xs mt-3 text-center md:text-left leading-snug'>
-                    CyberSecurity Enthusiast <span className='hidden md:inline'>|</span> <br className='inline md:hidden' /> Developer | Designer
-                </p>
-            </div>
+    <header className='page-gutter w-full h-screen min-h-[560px] bg-black text-white py-20 relative overflow-hidden flex flex-col'>
+        <div className='flex-1 flex flex-col justify-center items-center md:items-start relative z-10'>
+            <h1 className='text-[clamp(36px,4.7vw,60px)] leading-[1.32] tracking-wide text-center md:text-left font-bold'>
+                Hey There! I&#39;m <br />
+                <SecretName>{name}</SecretName>
+            </h1>
+            <p className='uppercase tracking-widest text-[13px] mt-3 text-center md:text-left leading-normal'>
+                {tagline}
+            </p>
             {/* links */}
-            <div className='w-full flex justify-center md:justify-start'>
-                <div className='mt-3 text-lg w-fit flex gap-4'>
-                    <a href='https://github.com/sajitha-tj/' className='transition-colors hover:text-violet-300 duration-100' target='_blank'>
-                        <FaGithub />
-                    </a>
-                    <a href='https://www.linkedin.com/in/sajitha-tj/' className='transition-colors hover:text-violet-300 duration-100' target='_blank'>
-                        <FaLinkedin />
-                    </a>
-                    <a href='https://www.behance.net/sajitha_jayawickrama' className='transition-colors hover:text-violet-300 duration-100' target='_blank'>
-                        <FaBehance />
-                    </a>
-                    <a href='mailto:sajitha.21@cse.mrt.ac.lk' className='transition-colors hover:text-violet-300 duration-100' target='_blank'>
-                        <LuMail />
-                    </a>
-                </div>
+            <div className='mt-3 md:-ml-[11px] text-[22px] flex gap-2'>
+                {socialLinks.map(({ label, url }) => {
+                    const Icon = icons[label]
+                    return (
+                        <a
+                            key={label}
+                            href={url}
+                            aria-label={label}
+                            className='w-11 h-11 flex items-center justify-center transition-colors hover:text-brand duration-100'
+                            target='_blank'
+                        >
+                            <Icon />
+                        </a>
+                    )
+                })}
             </div>
         </div>
         <BackgroundBeams />
-    </div>
+    </header>
   )
+}
+
+// Links with one of these labels in data.yaml get an icon in the hero
+const icons: Record<string, IconType> = {
+    GitHub: FaGithub,
+    LinkedIn: FaLinkedin,
+    Behance: FaBehance,
+    Medium: FaMedium,
+    Email: LuMail,
 }
 
 export default Hero

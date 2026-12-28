@@ -1,35 +1,41 @@
 import React from 'react'
+import { LuBriefcase, LuGraduationCap } from 'react-icons/lu'
+import WinkingPhoto from './easter-eggs/WinkingPhoto'
+import { getData } from '@/lib/data'
+
+const ICONS = { work: LuBriefcase, degree: LuGraduationCap }
 
 const About = () => {
-  return (
-    <div className='pt-20 pb-10 resume'>
-        <div className='w-full mb-12'>
-            <h2 className='text-3xl font-bold uppercase mx-auto w-fit mb-4'>About</h2>
-            <div className='h-[1px] w-28 mx-auto relative bg-violet-200'>
-                <div className='h-[3px] w-10 bg-violet-600 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' />
-            </div>
-        </div>
-        <div className='grid lg:grid-cols-5 grid-cols-1 gap-2'>
-            <div className='w-full col-span-2 flex items-center'>
-                <div className='xl:w-2/3 lg:w-4/5 w-3/5 mx-auto'>
-                    <img src='/images/my-photo.jpg' alt='My Photo' className='rounded-full' style={{ objectFit: 'cover' }} />
-                </div>
-            </div>
-            <div className='w-full col-span-3 flex items-center'>
-                <div className='h-fit text-center lg:text-left'>
-                    <p>
-                        I&apos;m Sajitha T. Jayawickrama, a Computer Science and Engineering undergraduate specializing in cybersecurity at the University of Moratuwa.
-                        <span className='hidden lg:inline'> I am committed to advancing my knowledge and skills in this dynamic field, with a strong academic track record. </span>
-                        I bring a well-rounded skill set as a developer with experience in both web and software development, complemented by my creative expertise as an experienced graphic designer.
-                        <span className='hidden md:inline'> My passion drives me to continuously expand my knowledge, stay at the forefront of technology, and blend technical expertise with creativity to tackle complex challenges.</span>
-                    </p>
-                </div>
-            </div>
-            <div>
+  const { name, about } = getData()
 
-            </div>
+  return (
+    <section id='about' className='page-gutter section-padding bg-brand flex flex-col md:flex-row gap-7 md:gap-14 md:items-center'>
+        <WinkingPhoto
+            src={about.photo}
+            alt={name}
+            className='w-full md:w-[37%] max-w-[460px] aspect-square'
+        />
+        <div className='flex-1 min-w-0'>
+            <h2 className='display-heading section-title mb-7'>About</h2>
+            <p className='max-w-[60ch]'>
+                {about.text}
+            </p>
+            <ul className='mt-7 pt-5 border-t border-ink flex flex-col lg:flex-row gap-x-10 gap-y-4'>
+                {about.highlights.map(({ icon, title, place }) => {
+                    const Icon = ICONS[icon]
+                    return (
+                        <li key={title} className='flex gap-3'>
+                            <Icon aria-hidden strokeWidth={1.75} className='flex-none mt-0.5 text-[26px]' />
+                            <div className='leading-snug'>
+                                <p className='text-[15px] leading-snug font-bold'>{title}</p>
+                                <p className='text-sm'>{place}</p>
+                            </div>
+                        </li>
+                    )
+                })}
+            </ul>
         </div>
-    </div>
+    </section>
   )
 }
 

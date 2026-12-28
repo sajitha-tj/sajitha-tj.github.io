@@ -2,67 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
-
-/* Resume Component Styles */
-
-.resume .resume-title{
-    font-size: x-large;
-    font-weight: 700;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
-.resume .resume-item{
-    position: relative;
-    padding: 0 0 20px 20px;
-    border-left: 3px slateblue solid;
+@layer components {
+    /* Side padding shared by every section, so their left edges line up.
+       Content stops growing at 1120px on wide screens. */
+    .page-gutter {
+        padding-inline: max(20px, calc(19vw - 83px), calc((100% - 1120px) / 2));
+    }
+
+    .section-padding {
+        padding-block: clamp(56px, 6vw, 88px);
+    }
+
+    /* Condensed heading style */
+    .display-heading {
+        font-stretch: 68%;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+    }
+
+    .section-title {
+        font-size: clamp(64px, 9vw, 120px);
+    }
 }
 
-.resume .resume-item h4 {
-    font-size: large;
-    font-weight: 600;
-    line-height: 18px;
-    color: darkslateblue;
-    margin-bottom: 10px;
+/* Easter egg: the portrait's right eye winks twice. This switches visibility because browsers draw
+   parts with an animated opacity on their own layer, which stays blurry while the face grows. */
+.wink-closed {
+    visibility: hidden;
 }
 
-.resume .resume-item h5 {
-    font-size: small;
-    font-weight: 500;
-    background-color: #f7f7f7;
-    padding: 5px 10px;
-    width: fit-content;
-    /* margin-bottom: 4px; */
+.wink .wink-open {
+    animation: wink-open 4.6s step-end both;
 }
 
-.resume .resume-item::before {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    top: 0;
-    left: -9px;
-    border: 3px slateblue solid;
-    border-radius: 100%;
-    background-color: white;
+.wink .wink-closed {
+    animation: wink-closed 4.6s step-end both;
 }
 
-/* Projects Component Styles */
-
-.project-filter-btns{
-    text-transform: uppercase;
-    font-size: small;
-    font-weight: 600;
-    padding: 0 .5rem;
+@keyframes wink-open {
+    0%, 45%, 73% { visibility: visible; }
+    38%, 62% { visibility: hidden; }
 }
 
-.project-filter-btns:hover{
-    color: darkslateblue;
-    border-bottom: 2px solid white;
+@keyframes wink-closed {
+    0%, 45%, 73% { visibility: hidden; }
+    38%, 62% { visibility: visible; }
 }
 
-.filter-btn-active, .filter-btn-active:hover{
-    color: darkslateblue;
-    border-bottom: 2px solid darkslateblue;
-    transition: all .6s ease-in-out;
+@media (prefers-reduced-motion: no-preference) {
+    .wink {
+        animation: wink-tilt 4.6s ease-in-out both;
+    }
+
+    .terminal[open] {
+        animation: terminal-rise 180ms ease-out;
+    }
+}
+
+@keyframes wink-tilt {
+    0%, 34%, 78%, 100% { transform: none; }
+    41%, 68% { transform: rotate(5deg); }
+}
+
+@keyframes terminal-rise {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Easter egg: a slim scroll bar without arrows for the terminal */
+.terminal-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-log::-webkit-scrollbar-thumb {
+    background: #525252;
+    border-radius: 3px;
+}
+
+.terminal-log::-webkit-scrollbar-thumb:hover {
+    background: #ffd60a;
+}
+
+/* Firefox. Browsers that know the rules above would ignore them if these were set too. */
+@supports not selector(::-webkit-scrollbar) {
+    .terminal-log {
+        scrollbar-width: thin;
+        scrollbar-color: #525252 transparent;
+    }
+}
+
+/* The three dots while the terminal is checking something */
+.terminal-dots::after {
+    content: '...';
+    animation: terminal-dots 900ms step-end infinite;
+}
+
+@keyframes terminal-dots {
+    0% { content: '.'; }
+    33% { content: '..'; }
+    66% { content: '...'; }
+}
+
+/* Easter egg: hides every i on the page, see BrokenKey.tsx */
+::highlight(missing-i) {
+    color: transparent;
 }

@@ -4,6 +4,10 @@ Personal portfolio showcasing my projects, achievements, and skills in software 
 
 visit the site [here](https://sajitha-tj.github.io/)
 
+## Updating the content
+
+The details, projects, resume and articles on the site come from [data.yaml](data.yaml). Edit that file and the pages follow.
+
 ## Technologies Used
 
 - Next.js
