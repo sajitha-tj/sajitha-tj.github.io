@@ -160,10 +160,14 @@ const HoopGame = () => {
         if (!normal) return
         const speed = velocity.x * normal.x + velocity.y * normal.y
         if (speed >= 0) return
+        const back = Math.abs(velocity.x) * STONE_BOUNCE
+        const isSideHit = Math.abs(normal.x) > 0.4 && velocity.x * normal.x < 0
         velocity = {
             x: velocity.x - (1 + STONE_BOUNCE) * speed * normal.x,
             y: velocity.y - (1 + STONE_BOUNCE) * speed * normal.y,
         }
+        // The stone is much lower than the ball, which would hop over it instead of bouncing back
+        if (isSideHit) velocity.x = Math.sign(normal.x) * Math.max(back, velocity.x * normal.x)
         // Keeps the ball from balancing on the top
         if (Math.abs(normal.x) < 0.1) velocity.x += normal.x < 0 ? -40 : 40
         if (speed < -120) wobble(stoneElement)

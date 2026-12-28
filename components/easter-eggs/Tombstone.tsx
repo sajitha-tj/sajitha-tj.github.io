@@ -40,8 +40,8 @@ const Tombstone = forwardRef<HTMLButtonElement, { className?: string }>(({ class
   }
 
   return (
-    <div className={cn('w-11 sm:w-16', className)}>
-        <div role='status' className='absolute left-0 bottom-full pb-2 text-sm sm:text-base font-semibold leading-snug whitespace-pre pointer-events-none'>
+    <div className={cn('w-5 sm:w-6', className)}>
+        <div role='status' className='absolute left-0 bottom-full pb-1.5 text-xs leading-snug text-neutral-400 whitespace-pre pointer-events-none'>
             <AnimatePresence mode='wait'>
                 {isTalking && (
                     <motion.p key={clicks} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
@@ -55,13 +55,13 @@ const Tombstone = forwardRef<HTMLButtonElement, { className?: string }>(({ class
             type='button'
             aria-label='Tombstone of the i key'
             onClick={handleClick}
-            className='relative block w-full aspect-[64/76] origin-bottom touch-manipulation'
+            // The invisible border makes such a small stone easier to click
+            className='relative block w-full aspect-[64/76] origin-bottom touch-manipulation before:absolute before:-inset-3'
         >
             <svg viewBox='0 0 64 76' aria-hidden className='absolute inset-0 w-full h-full overflow-visible'>
                 {/* the stone, with a darker edge on the right */}
-                <path d='M2 76V32A30 30 0 0 1 62 32V76Z' className='fill-neutral-500' />
-                <path d='M2 76V32A27 30 0 0 1 56 32V76Z' className='fill-neutral-200' />
-                <path d='M12 58L17 63L15 69M46 20L42 25' fill='none' strokeWidth='1.5' strokeLinecap='round' className='stroke-neutral-400' />
+                <path d='M2 76V32A30 30 0 0 1 62 32V76Z' className='fill-neutral-600' />
+                <path d='M2 76V32A27 30 0 0 1 56 32V76Z' className='fill-neutral-400' />
                 {/* a flower */}
                 <path d='M56 76Q55 68 57 62M56 72Q61 71 62 67' fill='none' strokeWidth='1.8' strokeLinecap='round' className='stroke-ink' />
                 <g className='fill-brand stroke-ink' strokeWidth='0.8'>
@@ -71,9 +71,8 @@ const Tombstone = forwardRef<HTMLButtonElement, { className?: string }>(({ class
                 </g>
                 <circle cx='57' cy='60' r='2.2' className='fill-ink' />
             </svg>
-            <span aria-hidden className='absolute inset-y-0 left-0 w-[90%] flex flex-col items-center pt-[24%] leading-none text-neutral-700'>
-                <span className='text-[8px] sm:text-[11px] font-bold tracking-widest'>RIP</span>
-                <span className='mt-1 text-xl sm:text-3xl font-extrabold leading-none'>i</span>
+            <span aria-hidden className='absolute inset-y-0 left-0 w-[90%] flex items-center justify-center text-sm sm:text-base font-extrabold leading-none text-neutral-900'>
+                i
             </span>
         </button>
     </div>
