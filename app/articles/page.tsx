@@ -3,10 +3,13 @@ import { FiArrowUpRight } from 'react-icons/fi'
 import Footer from '@/components/Footer'
 import SiteNav from '@/components/SiteNav'
 import { formatDate, getArticles, groupByReadingList } from '@/lib/articles'
+import { getData } from '@/lib/data'
+
+const { name, seo } = getData()
 
 export const metadata: Metadata = {
-    title: 'Articles | Sajitha Jayawickrama',
-    description: 'Articles by Sajitha Jayawickrama on agentic identity, authentication, software development and design.',
+    title: `Articles | ${name}`,
+    description: seo.articlesDescription,
 }
 
 export default async function ArticlesPage() {

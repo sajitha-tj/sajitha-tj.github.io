@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Resume from "@/components/Resume";
+import { getData } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
         <Hero />
         <div className="font-archivo text-[17px] leading-normal text-ink">
           <About />
-          <Projects />
+          <Projects projects={getData().projects} />
           <Resume />
           <Articles />
         </div>

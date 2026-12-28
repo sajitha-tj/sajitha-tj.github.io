@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { getData } from "@/lib/data";
 
 const inter = Inter({ subsets: ["latin"] });
 // "wdth" gives the condensed style used by the section headings
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
+const { name, seo } = getData();
+
 export const metadata: Metadata = {
-  title: "Sajitha Jayawickrama",
-  description: "Hey! I'm Sajitha Jayawickrama, a software engineer at Choreo Labs focusing on agentic identities, a graphic designer and a Computer Science graduate of the University of Moratuwa. This is my personal portfolio showcasing projects and achievements.",
+  title: name,
+  description: seo.description,
 };
 
 export default function RootLayout({
