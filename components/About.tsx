@@ -20,15 +20,15 @@ const About = () => {
             <p className='max-w-[60ch]'>
                 {about.text}
             </p>
-            <ul className='mt-8 flex flex-wrap gap-3'>
+            <ul className='mt-7 pt-5 border-t border-ink flex flex-col lg:flex-row gap-x-10 gap-y-4'>
                 {about.highlights.map(({ icon, title, place }) => {
                     const Icon = ICONS[icon]
                     return (
-                        <li key={title} className='flex items-center gap-3 px-3.5 py-3 bg-ink text-white'>
-                            <Icon aria-hidden className='flex-none text-2xl text-brand' />
+                        <li key={title} className='flex gap-3'>
+                            <Icon aria-hidden strokeWidth={1.75} className='flex-none mt-0.5 text-[26px]' />
                             <div className='leading-snug'>
-                                <p className='text-base leading-snug font-bold'>{title}</p>
-                                <p className='text-sm text-neutral-300'>{place}</p>
+                                <p className='text-[15px] leading-snug font-bold'>{title}</p>
+                                <p className='text-sm'>{place}</p>
                             </div>
                         </li>
                     )
