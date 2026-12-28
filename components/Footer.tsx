@@ -22,7 +22,7 @@ const Footer = () => {
             ))}
         </div>
         <p className='mt-10 text-sm'>
-            Designed and Developed by {name}. Built with Next.js and Tailwind CSS.
+            Designed and Developed by {name} with Claude.
         </p>
     </footer>
   )
