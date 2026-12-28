@@ -80,7 +80,7 @@ const BrokenKey = () => {
                     className='px-4 py-2 rounded-lg border border-neutral-600 bg-ink text-white text-sm whitespace-pre-wrap'
                 >
                     {/* the gaps are the missing letters */}
-                    {note === 'missing' ? 'Now you know how   l ved.' : 'Finally got a new keyboard.'}
+                    {note === 'missing' ? 'Dear fr ends, you can stop laugh ng now.' : 'Finally got a new keyboard.'}
                 </motion.p>
             )}
         </AnimatePresence>
