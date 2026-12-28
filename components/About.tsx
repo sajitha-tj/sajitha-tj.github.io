@@ -9,7 +9,7 @@ const About = () => {
         <img
             src={about.photo}
             alt={name}
-            className='w-full md:w-[37%] max-w-[460px] aspect-square object-cover grayscale contrast-[1.08]'
+            className='w-full md:w-[37%] max-w-[460px] aspect-square object-cover'
         />
         <div className='flex-1 min-w-0'>
             <h2 className='display-heading section-title mb-7'>About</h2>
