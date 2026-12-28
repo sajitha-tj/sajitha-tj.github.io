@@ -109,3 +109,8 @@
     33% { content: '..'; }
     66% { content: '...'; }
 }
+
+/* Easter egg: hides every i on the page, see BrokenKey.tsx */
+::highlight(missing-i) {
+    color: transparent;
+}

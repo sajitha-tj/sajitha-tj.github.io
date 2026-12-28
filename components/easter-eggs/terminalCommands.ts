@@ -37,6 +37,16 @@ type Command = {
 
 const firstName = (data: TerminalData) => data.name.split(' ')[0]
 
+// The history of my broken i key, newest first
+const GIT_LOG = [
+    'c0ffee1 (HEAD -> main) feat: can now say i love you',
+    '1ced1ea fix: replace i key',
+    'bad1dea chore: copy and paste every i by hand',
+    'dead1e5 bug: fr ends w ll not stop laugh ng',
+    '0ff1ce5 bug:   love you',
+    '5ca1ab1 init: new laptop, all 26 letters working',
+]
+
 // To add a command, add an entry here
 const COMMANDS: Map<string, Command> = new Map<string, Command>([
     ['help', {
@@ -97,6 +107,9 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
     ['sudo', { run: askWhoYouAre }],
     ['hire', { run: () => ['Permission denied. Did you mean: sudo hire'] }],
     ['hello', { run: () => ['Hello! Type help to see what I can do.'] }],
+    ['git', {
+        run: ([subcommand]) => subcommand === 'log' ? GIT_LOG : ['The only thing worth seeing here is: git log'],
+    }],
     ['ls', { run: () => ['about  projects  resume  articles  contact  definitely-not-secrets'] }],
     ['cd', { run: () => ['There is nowhere to go. It is a one-page website.'] }],
     ['cat', { run: () => ['Meow.'] }],

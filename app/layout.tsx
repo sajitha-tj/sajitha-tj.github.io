@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import BrokenKey from "@/components/easter-eggs/BrokenKey";
 import ConsoleNote from "@/components/easter-eggs/ConsoleNote";
 import Terminal from "@/components/easter-eggs/Terminal";
 import { getArticles } from "@/lib/articles";
@@ -50,6 +51,7 @@ export default async function RootLayout({
       <body className={`${inter.className} ${archivo.variable}`}>
         {children}
         <Terminal data={terminalData} />
+        <BrokenKey />
         <ConsoleNote github={links.find(({ label }) => label === "GitHub")?.url} />
       </body>
     </html>

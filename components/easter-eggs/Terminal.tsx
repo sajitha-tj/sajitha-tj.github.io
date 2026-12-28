@@ -8,6 +8,7 @@ export const OPEN_TERMINAL_EVENT = 'open-terminal'
 
 const WELCOME: TerminalLine[] = ['You found the secret terminal. Type help to look around.']
 
+const BROKEN_KEY = 'broken-key-shown'
 const CHECKING_MS = 2200
 const LINE_DELAY_MS = 220
 
@@ -117,6 +118,16 @@ const Terminal = ({ data }: { data: TerminalData }) => {
     if (details.checking) printSlowly(details.checking, details.lines)
   }
 
+  // The first i typed in a visit goes missing, like on my old keyboard
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { data: typed, isComposing } = event.nativeEvent as InputEvent
+    if (typed?.toLowerCase() === 'i' && !isComposing && !isSecret && !wasKeyBroken()) {
+        setLines([...lines, 'My laptop used to do this too. Press harder.'])
+        return
+    }
+    setInput(event.target.value)
+  }
+
   const handleInputKey = (event: React.KeyboardEvent) => {
     if (isTilde(event.key) && !input) {
         event.preventDefault()
@@ -170,7 +181,7 @@ const Terminal = ({ data }: { data: TerminalData }) => {
                     ref={inputRef}
                     value={input}
                     readOnly={isBusy}
-                    onChange={(event) => setInput(event.target.value)}
+                    onChange={handleChange}
                     onKeyDown={handleInputKey}
                     aria-label={isSecret ? 'Password' : 'Type a command'}
                     autoCapitalize='none'
@@ -186,6 +197,17 @@ const Terminal = ({ data }: { data: TerminalData }) => {
         </div>
     </dialog>
   )
+}
+
+// Remembers for the rest of the visit that the i went missing. Without storage it never does.
+function wasKeyBroken() {
+    try {
+        const wasBroken = sessionStorage.getItem(BROKEN_KEY) !== null
+        sessionStorage.setItem(BROKEN_KEY, 'yes')
+        return wasBroken
+    } catch {
+        return true
+    }
 }
 
 export default Terminal
