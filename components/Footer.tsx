@@ -22,7 +22,7 @@ const Footer = () => {
             ))}
         </div>
         <p className='mt-10 text-sm'>
-            Designed and Developed by {name} with Claude.
+            Designed by {name}. Built with Claude.
         </p>
     </footer>
   )
