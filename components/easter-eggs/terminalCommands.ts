@@ -19,7 +19,15 @@ export type AnswerHandler = (answer: string, context: Context) => CommandResult
 
 // The lines to print. With onAnswer, the next thing the visitor types goes there instead of being run.
 // With secret, that text is hidden and left out of the log and the history.
-export type CommandResult = TerminalLine[] | { lines: TerminalLine[]; onAnswer: AnswerHandler; secret?: boolean }
+// With checking, that text shows with moving dots for a while before the lines are printed one by one.
+export type DetailedResult = {
+    lines: TerminalLine[];
+    onAnswer?: AnswerHandler;
+    secret?: boolean;
+    checking?: string;
+}
+
+export type CommandResult = TerminalLine[] | DetailedResult
 
 type Command = {
     // Commands without a description work, but "help" doesn't list them
@@ -108,7 +116,7 @@ function askWhoYouAre(args: string[]): CommandResult {
 function checkIdentity(answer: string, args: string[], context: Context): CommandResult {
     const who = normalize(answer)
     if (isGivingUp(who)) return ['Fine, keep your secrets.']
-    if (/\bagent\b/.test(who)) return grantAccess(args, context)
+    if (/\bagent\b/.test(who)) return { lines: grantAccess(args, context), checking: 'Checking who sent you' }
     if (/\bhuman\b/.test(who)) return { lines: ['Password:'], onAnswer: checkPassword, secret: true }
     return {
         lines: ['That is not on my list. Human or agent? (Or type exit.)'],

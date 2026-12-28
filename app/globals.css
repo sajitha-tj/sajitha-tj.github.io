@@ -33,40 +33,89 @@
     }
 }
 
-/* Easter egg: the portrait's right eye winks twice */
-.wink-open {
-    animation: wink-open 4.5s step-end both;
+/* Easter egg: the portrait's right eye winks twice, the second time with a sparkle */
+.wink-closed,
+.wink-star {
+    opacity: 0;
 }
 
-.wink-closed {
-    animation: wink-closed 4.5s step-end both;
+.wink .wink-open {
+    animation: wink-open 4.6s step-end both;
+}
+
+.wink .wink-closed {
+    animation: wink-closed 4.6s step-end both;
+}
+
+.wink .wink-star {
+    animation: wink-star 4.6s ease-in-out both;
 }
 
 @keyframes wink-open {
-    0%, 32%, 66% { opacity: 1; }
-    20%, 54% { opacity: 0; }
+    0%, 45%, 73% { opacity: 1; }
+    38%, 62% { opacity: 0; }
 }
 
 @keyframes wink-closed {
-    0%, 32%, 66% { opacity: 0; }
-    20%, 54% { opacity: 1; }
+    0%, 45%, 73% { opacity: 0; }
+    38%, 62% { opacity: 1; }
+}
+
+@keyframes wink-star {
+    0%, 62% { opacity: 1; transform: scale(0); }
+    68% { opacity: 1; transform: scale(1) rotate(45deg); }
+    76%, 100% { opacity: 1; transform: scale(0) rotate(90deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .wink {
-        animation: wink-tilt 4.5s ease-in-out both;
+        animation: wink-tilt 4.6s ease-in-out both;
     }
 
     .terminal[open] {
-        animation: terminal-drop 160ms ease-out;
+        animation: terminal-rise 180ms ease-out;
     }
 }
 
 @keyframes wink-tilt {
-    0%, 14%, 72%, 100% { transform: none; }
-    22%, 62% { transform: rotate(5deg); }
+    0%, 34%, 78%, 100% { transform: none; }
+    41%, 68% { transform: rotate(5deg); }
 }
 
-@keyframes terminal-drop {
-    from { transform: translateY(-100%); }
+@keyframes terminal-rise {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Easter egg: a slim scroll bar without arrows for the terminal */
+.terminal-log::-webkit-scrollbar {
+    width: 6px;
+}
+
+.terminal-log::-webkit-scrollbar-thumb {
+    background: #525252;
+    border-radius: 3px;
+}
+
+.terminal-log::-webkit-scrollbar-thumb:hover {
+    background: #ffd60a;
+}
+
+/* Firefox. Browsers that know the rules above would ignore them if these were set too. */
+@supports not selector(::-webkit-scrollbar) {
+    .terminal-log {
+        scrollbar-width: thin;
+        scrollbar-color: #525252 transparent;
+    }
+}
+
+/* The three dots while the terminal is checking something */
+.terminal-dots::after {
+    content: '...';
+    animation: terminal-dots 900ms step-end infinite;
+}
+
+@keyframes terminal-dots {
+    0% { content: '.'; }
+    33% { content: '..'; }
+    66% { content: '...'; }
 }
