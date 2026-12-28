@@ -40,13 +40,20 @@ links:
 about:
   photo: /images/my-photo.jpg
   text: >-
-    I graduated from the University of Moratuwa with a First Class BSc (Hons) in
-    Engineering in Computer Science & Engineering. I now work as a software engineer at
-    Choreo Labs, focusing on agentic identities. I bring a well-rounded skill set as a
-    developer with experience in both web and software development, complemented by my
-    creative expertise as an experienced graphic designer. My passion drives me to
-    continuously expand my knowledge, stay at the forefront of technology, and blend
-    technical expertise with creativity to tackle complex challenges.
+    I graduated from the University of Moratuwa with a First Class in Computer Science &
+    Engineering, and I now work as a software engineer at Choreo Labs, focusing on agentic
+    identities. I bring a well-rounded skill set across web and software development,
+    complemented by my creative side as a graphic designer. I enjoy blending
+    technical expertise with creativity to tackle complex challenges, and I never stop
+    learning.
+  # The black tags under the text. Icons: work, degree
+  highlights:
+    - icon: work
+      title: Software Engineer
+      place: Choreo Labs
+    - icon: degree
+      title: BSc (Hons) in Engineering (CSE)
+      place: University of Moratuwa
 
 # image: a file inside the "public" folder
 # showWholeImage: add "true" for screenshots that shouldn't be cropped

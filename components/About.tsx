@@ -1,6 +1,9 @@
 import React from 'react'
+import { LuBriefcase, LuGraduationCap } from 'react-icons/lu'
 import WinkingPhoto from './easter-eggs/WinkingPhoto'
 import { getData } from '@/lib/data'
+
+const ICONS = { work: LuBriefcase, degree: LuGraduationCap }
 
 const About = () => {
   const { name, about } = getData()
@@ -17,6 +20,20 @@ const About = () => {
             <p className='max-w-[60ch]'>
                 {about.text}
             </p>
+            <ul className='mt-8 flex flex-wrap gap-3'>
+                {about.highlights.map(({ icon, title, place }) => {
+                    const Icon = ICONS[icon]
+                    return (
+                        <li key={title} className='flex items-center gap-3 px-3.5 py-3 bg-ink text-white'>
+                            <Icon aria-hidden className='flex-none text-2xl text-brand' />
+                            <div className='leading-snug'>
+                                <p className='text-base leading-snug font-bold'>{title}</p>
+                                <p className='text-sm text-neutral-300'>{place}</p>
+                            </div>
+                        </li>
+                    )
+                })}
+            </ul>
         </div>
     </section>
   )

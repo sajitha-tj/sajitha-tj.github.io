@@ -14,6 +14,9 @@ export type Project = {
     description: string;
 }
 
+export const HIGHLIGHT_ICONS = ['work', 'degree'] as const
+export type Highlight = { icon: typeof HIGHLIGHT_ICONS[number]; title: string; place: string }
+
 export type SavedArticle = { title: string; link: string; date: string; list: string }
 
 export type SiteData = {
@@ -21,7 +24,7 @@ export type SiteData = {
     tagline: string;
     seo: { description: string; articlesDescription: string };
     links: SiteLink[];
-    about: { photo: string; text: string };
+    about: { photo: string; text: string; highlights: Highlight[] };
     projects: Project[];
     resume: {
         experience: { company: string; role: string; period: string }[];
@@ -42,7 +45,8 @@ const REQUIRED_FIELDS: Record<string, string[]> = {
     '': ['name', 'tagline', 'seo', 'links', 'about', 'projects', 'resume', 'articles'],
     'seo': ['description', 'articlesDescription'],
     'links': ['label', 'url'],
-    'about': ['photo', 'text'],
+    'about': ['photo', 'text', 'highlights'],
+    'about.highlights': ['icon', 'title', 'place'],
     'projects': ['name', 'category', 'tech', 'link', 'image', 'description'],
     'resume': ['experience', 'education', 'awards', 'skills', 'certifications'],
     'resume.experience': ['company', 'role', 'period'],
@@ -80,6 +84,12 @@ function checkData(data: SiteData) {
     for (const image of [data.about.photo, ...data.projects.map((project) => project.image)]) {
         if (!fs.existsSync(path.join(process.cwd(), 'public', image))) {
             throw new Error(`data.yaml: there is no image at public${image}`)
+        }
+    }
+
+    for (const { icon, title } of data.about.highlights) {
+        if (!HIGHLIGHT_ICONS.includes(icon)) {
+            throw new Error(`data.yaml: the highlight "${title}" has the icon "${icon}", but it can only be ${HIGHLIGHT_ICONS.join(' or ')}`)
         }
     }
 
