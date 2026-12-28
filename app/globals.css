@@ -2,67 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-
-/* Resume Component Styles */
-
-.resume .resume-title{
-    font-size: x-large;
-    font-weight: 700;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
-.resume .resume-item{
-    position: relative;
-    padding: 0 0 20px 20px;
-    border-left: 3px slateblue solid;
-}
+@layer components {
+    /* Side padding shared by every section below the hero.
+       Content stops growing at 1600px on very wide screens. */
+    .page-gutter {
+        padding-inline: max(20px, 4vw, calc((100% - 1600px) / 2));
+    }
 
-.resume .resume-item h4 {
-    font-size: large;
-    font-weight: 600;
-    line-height: 18px;
-    color: darkslateblue;
-    margin-bottom: 10px;
-}
+    .section-padding {
+        padding-block: clamp(56px, 6vw, 88px);
+    }
 
-.resume .resume-item h5 {
-    font-size: small;
-    font-weight: 500;
-    background-color: #f7f7f7;
-    padding: 5px 10px;
-    width: fit-content;
-    /* margin-bottom: 4px; */
-}
+    /* Condensed heading style */
+    .display-heading {
+        font-stretch: 68%;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+    }
 
-.resume .resume-item::before {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    top: 0;
-    left: -9px;
-    border: 3px slateblue solid;
-    border-radius: 100%;
-    background-color: white;
-}
-
-/* Projects Component Styles */
-
-.project-filter-btns{
-    text-transform: uppercase;
-    font-size: small;
-    font-weight: 600;
-    padding: 0 .5rem;
-}
-
-.project-filter-btns:hover{
-    color: darkslateblue;
-    border-bottom: 2px solid white;
-}
-
-.filter-btn-active, .filter-btn-active:hover{
-    color: darkslateblue;
-    border-bottom: 2px solid darkslateblue;
-    transition: all .6s ease-in-out;
+    .section-title {
+        font-size: clamp(64px, 10vw, 140px);
+    }
 }

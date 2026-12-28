@@ -9,7 +9,7 @@ export default function NotFound() {
                 <h1 className='text-9xl font-bold'>404</h1>
                 <div className='flex flex-col justify-center'>
                     <p className='font-bold text-3xl'>Page Not Found!</p>
-                    <a href="/" className='mt-2 text-xs tracking-wider uppercase px-4 py-1 w-fit rounded border hover:bg-violet-100 hover:text-violet-950 transition-colors duration-200'>Back to Home</a>
+                    <a href="/" className='mt-2 text-xs tracking-wider uppercase px-4 py-1 w-fit rounded border hover:bg-brand hover:text-ink transition-colors duration-200'>Back to Home</a>
                 </div>
             </div>
         </div>

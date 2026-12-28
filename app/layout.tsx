@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
+// "wdth" gives the condensed style used by the section headings
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
   title: "Sajitha Jayawickrama",
-  description: "Hey! I'm Sajitha Jayawickrama, a B.Sc. undergraduate at Computer Science and Engineering (specializing cybersecurity), University of Moratuwa. I am a cybersecurity enthusiast, a software engineer and a graphic designer. This is my personal portfolio showcasing projects and achievements.",
+  description: "Hey! I'm Sajitha Jayawickrama, a software engineer at Choreo Labs focusing on agentic identities, a graphic designer and a Computer Science graduate of the University of Moratuwa. This is my personal portfolio showcasing projects and achievements.",
 };
 
 export default function RootLayout({
@@ -28,7 +30,7 @@ export default function RootLayout({
           gtag('config', 'G-7QZC2CFM7Q');`}
         </Script>
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={`${inter.className} ${archivo.variable}`}>{children}</body>
     </html>
   );
 }

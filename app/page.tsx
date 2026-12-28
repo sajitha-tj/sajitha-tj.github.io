@@ -6,14 +6,16 @@ import Resume from "@/components/Resume";
 
 export default function Home() {
   return (
-    <main className="relative mx-auto">
-      <Hero />
-      <div className="md:px-40 px-4">
-        <About />
-        <Resume />
-        <Projects />
-        <Footer />
-      </div>
-    </main>
+    <>
+      <main>
+        <Hero />
+        <div className="font-archivo text-[17px] leading-normal text-ink">
+          <About />
+          <Projects />
+          <Resume />
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

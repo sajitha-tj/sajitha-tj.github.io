@@ -2,34 +2,22 @@ import React from 'react'
 
 const About = () => {
   return (
-    <div className='pt-20 pb-10 resume'>
-        <div className='w-full mb-12'>
-            <h2 className='text-3xl font-bold uppercase mx-auto w-fit mb-4'>About</h2>
-            <div className='h-[1px] w-28 mx-auto relative bg-violet-200'>
-                <div className='h-[3px] w-10 bg-violet-600 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' />
-            </div>
+    <section id='about' className='page-gutter bg-brand pt-[clamp(56px,6vw,88px)] flex flex-col md:flex-row gap-7 md:gap-14 md:items-end'>
+        <img
+            src='/images/my-photo.jpg'
+            alt='Sajitha Jayawickrama, smiling, in glasses and a dark suit'
+            className='w-full md:w-[37%] max-w-[460px] aspect-square object-cover grayscale contrast-[1.08]'
+        />
+        <div className='flex-1 min-w-0 pb-10'>
+            <h2 className='display-heading section-title mb-7'>About</h2>
+            <p className='text-[clamp(22px,2.4vw,32px)] leading-tight font-semibold'>
+                Software engineer at Choreo Labs, focusing on agentic identities.
+            </p>
+            <p className='mt-5 max-w-[60ch]'>
+                I graduated from the University of Moratuwa with a First Class BSc (Hons) in Engineering in Computer Science. I bring a well-rounded skill set as a developer with experience in both web and software development, complemented by my creative expertise as an experienced graphic designer. My passion drives me to continuously expand my knowledge, stay at the forefront of technology, and blend technical expertise with creativity to tackle complex challenges.
+            </p>
         </div>
-        <div className='grid lg:grid-cols-5 grid-cols-1 gap-2'>
-            <div className='w-full col-span-2 flex items-center'>
-                <div className='xl:w-2/3 lg:w-4/5 w-3/5 mx-auto'>
-                    <img src='/images/my-photo.jpg' alt='My Photo' className='rounded-full' style={{ objectFit: 'cover' }} />
-                </div>
-            </div>
-            <div className='w-full col-span-3 flex items-center'>
-                <div className='h-fit text-center lg:text-left'>
-                    <p>
-                        I&apos;m Sajitha T. Jayawickrama, a Computer Science and Engineering undergraduate specializing in cybersecurity at the University of Moratuwa.
-                        <span className='hidden lg:inline'> I am committed to advancing my knowledge and skills in this dynamic field, with a strong academic track record. </span>
-                        I bring a well-rounded skill set as a developer with experience in both web and software development, complemented by my creative expertise as an experienced graphic designer.
-                        <span className='hidden md:inline'> My passion drives me to continuously expand my knowledge, stay at the forefront of technology, and blend technical expertise with creativity to tackle complex challenges.</span>
-                    </p>
-                </div>
-            </div>
-            <div>
-
-            </div>
-        </div>
-    </div>
+    </section>
   )
 }
 

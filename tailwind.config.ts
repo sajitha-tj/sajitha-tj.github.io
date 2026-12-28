@@ -13,8 +13,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      fontFamily:{
-        
+      colors: {
+        brand: "#ffd60a",
+        ink: "#0a0a0a",
+      },
+      fontFamily: {
+        archivo: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
     },
   },
