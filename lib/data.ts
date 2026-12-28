@@ -21,7 +21,7 @@ export type SiteData = {
     tagline: string;
     seo: { description: string; articlesDescription: string };
     links: SiteLink[];
-    about: { photo: string; headline: string; text: string };
+    about: { photo: string; text: string };
     projects: Project[];
     resume: {
         experience: { company: string; role: string; period: string }[];
@@ -42,7 +42,7 @@ const REQUIRED_FIELDS: Record<string, string[]> = {
     '': ['name', 'tagline', 'seo', 'links', 'about', 'projects', 'resume', 'articles'],
     'seo': ['description', 'articlesDescription'],
     'links': ['label', 'url'],
-    'about': ['photo', 'headline', 'text'],
+    'about': ['photo', 'text'],
     'projects': ['name', 'category', 'tech', 'link', 'image', 'description'],
     'resume': ['experience', 'education', 'awards', 'skills', 'certifications'],
     'resume.experience': ['company', 'role', 'period'],

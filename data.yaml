@@ -15,8 +15,8 @@ tagline: Designer | Developer
 seo:
   description: >-
     Hey! I'm Sajitha Jayawickrama, a software engineer at Choreo Labs focusing on
-    agentic identities, a graphic designer and a Computer Science graduate of the
-    University of Moratuwa. This is my personal portfolio showcasing projects and
+    agentic identities, a graphic designer and a Computer Science & Engineering graduate
+    of the University of Moratuwa. This is my personal portfolio showcasing projects and
     achievements.
   articlesDescription: >-
     Articles by Sajitha Jayawickrama on agentic identity, authentication, software
@@ -39,11 +39,11 @@ links:
 
 about:
   photo: /images/my-photo.jpg
-  headline: Software engineer at Choreo Labs, focusing on agentic identities.
   text: >-
-    I graduated from the University of Moratuwa with a First Class BSc (Hons) in
-    Engineering in Computer Science. I bring a well-rounded skill set as a developer
-    with experience in both web and software development, complemented by my creative
+    I'm a software engineer at Choreo Labs, focusing on agentic identities. I graduated
+    from the University of Moratuwa with a First Class BSc (Hons) in Engineering in
+    Computer Science & Engineering. I bring a well-rounded skill set as a developer with
+    experience in both web and software development, complemented by my creative
     expertise as an experienced graphic designer. My passion drives me to continuously
     expand my knowledge, stay at the forefront of technology, and blend technical
     expertise with creativity to tackle complex challenges.
@@ -159,7 +159,7 @@ resume:
       period: Dec 2024 - May 2025
 
   education:
-    - degree: BSc (Hons) in Engineering in Computer Science, First Class
+    - degree: BSc (Hons) in Engineering in Computer Science & Engineering, First Class
       school: University of Moratuwa
 
     - degree: G.C.E. Advanced Level
