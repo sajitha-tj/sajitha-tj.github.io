@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Articles from "@/components/Articles";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -13,6 +14,7 @@ export default function Home() {
           <About />
           <Projects />
           <Resume />
+          <Articles />
         </div>
       </main>
       <Footer />
