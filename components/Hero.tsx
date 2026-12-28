@@ -1,6 +1,6 @@
 import React from 'react'
 import { BackgroundBeams } from './ui/background-beams'
-import { FaBehance, FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { FaBehance, FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa6'
 import { LuMail } from 'react-icons/lu'
 
 const Hero = () => {
@@ -52,6 +52,7 @@ const socialLinks = [
     { label: 'GitHub', href: 'https://github.com/sajitha-tj/', icon: FaGithub },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajitha-tj/', icon: FaLinkedin },
     { label: 'Behance', href: 'https://www.behance.net/sajitha_jayawickrama', icon: FaBehance },
+    { label: 'Medium', href: 'https://medium.com/@sajitha-tj', icon: FaMedium },
     { label: 'Email', href: 'mailto:sajitha.21@cse.mrt.ac.lk', icon: LuMail },
 ]
 
