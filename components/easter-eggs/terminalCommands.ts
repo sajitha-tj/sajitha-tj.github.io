@@ -20,11 +20,13 @@ export type AnswerHandler = (answer: string, context: Context) => CommandResult
 // The lines to print. With onAnswer, the next thing the visitor types goes there instead of being run.
 // With secret, that text is hidden and left out of the log and the history.
 // With checking, that text shows with moving dots for a while before the lines are printed one by one.
+// The lines in before are printed right away, ahead of the checking.
 export type DetailedResult = {
     lines: TerminalLine[];
     onAnswer?: AnswerHandler;
     secret?: boolean;
     checking?: string;
+    before?: TerminalLine[];
 }
 
 export type CommandResult = TerminalLine[] | DetailedResult
@@ -46,6 +48,18 @@ const GIT_LOG = [
     '0ff1ce5 bug:   love you',
     '5ca1ab1 init: new laptop, all 26 letters working',
 ]
+
+// What Claude says about building this site, one per call. All of it happened.
+const claudeStories = (name: string) => [
+    `Hi, I'm Claude. I built this site with ${name}. Type claude again, I have stories.`,
+    `The tombstone on the 404 page was 64 pixels wide. ${name} said "a lot smaller". It is 24 now, and better.`,
+    `I built the 404 basketball three times. The third one was ${name}'s idea, and it is the good one.`,
+    'The ball is yellow because this site is black, yellow and white. I was told: no orange. Good call.',
+    `The net used to come off the hoop when you scored. ${name} spotted it. I fixed it and said nothing.`,
+    'I sketched an owl, a robot and a pair of glasses for the favicon. The hair won. It is great hair.',
+    'This site had a top menu for a while. Nobody misses it, not even me, and I made it.',
+]
+let storiesTold = 0
 
 // To add a command, add an entry here
 const COMMANDS: Map<string, Command> = new Map<string, Command>([
@@ -105,6 +119,15 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
         },
     }],
     ['sudo', { run: askWhoYouAre }],
+    ['claude', {
+        run: (_, { data }) => {
+            const stories = claudeStories(firstName(data))
+            // The introduction is only for the first time
+            const index = storiesTold < stories.length ? storiesTold : 1 + (storiesTold - 1) % (stories.length - 1)
+            storiesTold++
+            return [stories[index]]
+        },
+    }],
     ['hire', { run: () => ['Permission denied. Did you mean: sudo hire'] }],
     ['hello', { run: () => ['Hello! Type help to see what I can do.'] }],
     ['git', {
@@ -119,16 +142,23 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
 
 // A joke about agent identity: sudo asks who you are. Agents get a pretend token, humans need a password
 // that never works. Nothing here is a real login, and what is typed never leaves the page.
-function askWhoYouAre(args: string[]): CommandResult {
+function askWhoYouAre(args: string[], context: Context): CommandResult {
+    const question = 'Hold on. Are you a human or an agent?'
+    if (isClaude(args)) {
+        return {
+            ...checkIdentity('agent', args, context),
+            before: [question, 'Claude: Agent. Finally, a form with my option on it.'],
+        }
+    }
     return {
-        lines: ['Hold on. Are you a human or an agent?'],
+        lines: [question],
         onAnswer: (answer, context) => checkIdentity(answer, args, context),
     }
 }
 
-function checkIdentity(answer: string, args: string[], context: Context): CommandResult {
+function checkIdentity(answer: string, args: string[], context: Context): DetailedResult {
     const who = normalize(answer)
-    if (isGivingUp(who)) return ['Fine, keep your secrets.']
+    if (isGivingUp(who)) return { lines: ['Fine, keep your secrets.'] }
     if (/\bagent\b/.test(who)) return { lines: grantAccess(args, context), checking: 'Checking who sent you' }
     if (/\bhuman\b/.test(who)) return { lines: ['Password:'], onAnswer: checkPassword, secret: true }
     return {
@@ -167,6 +197,7 @@ function grantAccess(args: string[], { data }: Context): TerminalLine[] {
         '',
     ]
     if (args.length === 0) return [...granted, 'Now put it to good use: sudo hire']
+    if (isClaude(args)) return [...granted, 'Claude: Small scope, short life, my own name on it. That is how an agent should travel.']
     if (args[0].toLowerCase() !== 'hire') {
         return [...granted, `Sadly, "${args.join(' ')}" is not in that scope. Try: sudo hire`]
     }
@@ -177,6 +208,8 @@ function grantAccess(args: string[], { data }: Context): TerminalLine[] {
         { text: 'Why agents need an ID of their own', href: '/articles#agentic-identity' },
     ]
 }
+
+const isClaude = (args: string[]) => args[0]?.toLowerCase() === 'claude'
 
 // Ignores capitals, punctuation and extra spaces
 const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ +/g, ' ').trim()

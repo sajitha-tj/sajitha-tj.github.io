@@ -107,7 +107,7 @@ const Terminal = ({ data }: { data: TerminalData }) => {
         clear: () => { cleared = true },
     })
     const details: DetailedResult = Array.isArray(result) ? { lines: result } : result
-    const output = details.checking ? [] : details.lines
+    const output = [...(details.before ?? []), ...(details.checking ? [] : details.lines)]
     answerHandler.current = details.onAnswer
     const newHistory = isSecret ? history : [...history, input]
     setLines(cleared ? output : [...lines, `$ ${isSecret ? '********' : input}`, ...output])
