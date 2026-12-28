@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react'
+import { cn } from '@/utils/cn'
 import { runCommand, type AnswerHandler, type TerminalData, type TerminalLine } from './terminalCommands'
 
 export const OPEN_TERMINAL_EVENT = 'open-terminal'
@@ -15,15 +16,19 @@ const Terminal = ({ data }: { data: TerminalData }) => {
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState(0)
+  const [isSecret, setIsSecret] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const answerHandler = useRef<AnswerHandler>()
-  const hasToken = useRef(false)
 
   useEffect(() => {
     const open = () => {
         if (dialogRef.current?.open) return
+        // Drop any question it was still asking when it was last closed
+        answerHandler.current = undefined
+        setIsSecret(false)
+        setInput('')
         dialogRef.current?.showModal()
         inputRef.current?.focus()
     }
@@ -56,14 +61,14 @@ const Terminal = ({ data }: { data: TerminalData }) => {
         data,
         close,
         clear: () => { cleared = true },
-        hasToken: () => hasToken.current,
-        grantToken: () => { hasToken.current = true },
     })
     const output = Array.isArray(result) ? result : result.lines
     answerHandler.current = Array.isArray(result) ? undefined : result.onAnswer
-    setLines(cleared ? output : [...lines, `$ ${input}`, ...output])
-    setHistory([...history, input])
-    setHistoryIndex(history.length + 1)
+    const newHistory = isSecret ? history : [...history, input]
+    setLines(cleared ? output : [...lines, `$ ${isSecret ? '********' : input}`, ...output])
+    setHistory(newHistory)
+    setHistoryIndex(newHistory.length)
+    setIsSecret(!Array.isArray(result) && !!result.secret)
     setInput('')
   }
 
@@ -121,13 +126,14 @@ const Terminal = ({ data }: { data: TerminalData }) => {
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
                     onKeyDown={handleInputKey}
-                    aria-label='Type a command'
+                    aria-label={isSecret ? 'Password' : 'Type a command'}
                     autoCapitalize='none'
                     autoComplete='off'
                     autoCorrect='off'
                     spellCheck={false}
                     enterKeyHint='go'
-                    className='flex-1 min-w-0 h-11 bg-transparent outline-none caret-brand'
+                    // Not type='password', so that browsers don't offer to save it
+                    className={cn('flex-1 min-w-0 h-11 bg-transparent outline-none caret-brand', isSecret && '[-webkit-text-security:disc]')}
                 />
             </form>
         </div>

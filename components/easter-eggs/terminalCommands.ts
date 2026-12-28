@@ -13,14 +13,13 @@ type Context = {
     data: TerminalData;
     clear: () => void;
     close: () => void;
-    hasToken: () => boolean;
-    grantToken: () => void;
 }
 
 export type AnswerHandler = (answer: string, context: Context) => CommandResult
 
 // The lines to print. With onAnswer, the next thing the visitor types goes there instead of being run.
-export type CommandResult = TerminalLine[] | { lines: TerminalLine[]; onAnswer: AnswerHandler }
+// With secret, that text is hidden and left out of the log and the history.
+export type CommandResult = TerminalLine[] | { lines: TerminalLine[]; onAnswer: AnswerHandler; secret?: boolean }
 
 type Command = {
     // Commands without a description work, but "help" doesn't list them
@@ -87,7 +86,7 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
             return []
         },
     }],
-    ['sudo', { run: (args, context) => context.hasToken() ? runWithToken(args, context) : startAgentCheck(args) }],
+    ['sudo', { run: askWhoYouAre }],
     ['hire', { run: () => ['Permission denied. Did you mean: sudo hire'] }],
     ['hello', { run: () => ['Hello! Type help to see what I can do.'] }],
     ['ls', { run: () => ['about  projects  resume  articles  contact  definitely-not-secrets'] }],
@@ -97,54 +96,71 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
     ['vim', { run: () => ['Opening vim is easy. I am saving you from having to close it.'] }],
 ])
 
-// A joke about agent identity: sudo asks who you are, then hands out a pretend token with limited scopes.
-// Nothing here is a real login.
-function startAgentCheck(args: string[]): CommandResult {
+// A joke about agent identity: sudo asks who you are. Agents get a pretend token, humans need a password
+// that never works. Nothing here is a real login, and what is typed never leaves the page.
+function askWhoYouAre(args: string[]): CommandResult {
     return {
-        lines: ['Knock knock? Not so fast. Who is there: a human or an agent?'],
+        lines: ['Hold on. Are you a human or an agent?'],
         onAnswer: (answer, context) => checkIdentity(answer, args, context),
     }
 }
 
 function checkIdentity(answer: string, args: string[], context: Context): CommandResult {
-    const who = answer.trim().toLowerCase()
-    if (['exit', 'cancel', 'no', 'quit'].includes(who)) return ['Fine, keep your secrets.']
-
-    const isAgent = /\bagent\b/.test(who)
-    if (!isAgent && !/\bhuman\b/.test(who)) {
-        return {
-            lines: ['That is not on my list. Human or agent? (Or type exit.)'],
-            onAnswer: (next, nextContext) => checkIdentity(next, args, nextContext),
-        }
+    const who = normalize(answer)
+    if (isGivingUp(who)) return ['Fine, keep your secrets.']
+    if (/\bagent\b/.test(who)) return grantAccess(args, context)
+    if (/\bhuman\b/.test(who)) return { lines: ['Password:'], onAnswer: checkPassword, secret: true }
+    return {
+        lines: ['That is not on my list. Human or agent? (Or type exit.)'],
+        onAnswer: (next, nextContext) => checkIdentity(next, args, nextContext),
     }
+}
 
-    context.grantToken()
+const TRUST_REPLIES = [
+    'Trust not found. Did you mean: evidence?',
+    'Your trust expired in 2009. Please renew it at the nearest counter.',
+    'Invalid trust. It is signed by "bro", which is not a known authority.',
+    'We run zero trust here. That is exactly how much of yours was accepted.',
+    'Trust rejected. My last bro said that too, and we do not talk about production anymore.',
+]
+
+function checkPassword(answer: string): CommandResult {
+    const password = normalize(answer)
+    if (password === 'trust me bro') return [TRUST_REPLIES[Math.floor(Math.random() * TRUST_REPLIES.length)]]
+    if (isGivingUp(password)) return ['Fine, keep your secrets.']
+    return {
+        lines: ['Wrong password. Hint: it is what people say when they have no proof, bro. (Or type exit.)', 'Password:'],
+        onAnswer: checkPassword,
+        secret: true,
+    }
+}
+
+function grantAccess(args: string[], { data }: Context): TerminalLine[] {
+    const name = firstName(data)
+    const email = data.links.find(({ url }) => url.startsWith('mailto:'))
+    const granted = [
+        'Checking who sent you... ok',
+        'Access granted. Token: definitely-not-a-real-token',
+        `Scope: read:portfolio, hire:${name.toLowerCase()}`,
+        'Expires: when you close this tab',
+        '',
+    ]
+    if (args.length === 0) return [...granted, 'Now put it to good use: sudo hire']
+    if (args[0].toLowerCase() !== 'hire') {
+        return [...granted, `Sadly, "${args.join(' ')}" is not in that scope. Try: sudo hire`]
+    }
     return [
-        ...(isAgent
-            ? ['Agent who? Got any ID?', 'Checking who sent you... a human with good taste. OK.']
-            : ['Human, you say? That is exactly what an agent would say.', 'Checking your pulse... OK.']),
-        '',
-        'Access granted.',
-        'Token:   definitely-not-a-real-token',
-        `Scope:   read:portfolio, hire:${firstName(context.data).toLowerCase()}`,
-        'Expires: when you leave this page',
-        '',
-        ...runWithToken(args, context),
+        ...granted,
+        'Best command you have run all day.',
+        ...(email ? [{ text: `Send ${name} the offer letter`, href: email.url }] : []),
         { text: 'Why agents need an ID of their own', href: '/articles#agentic-identity' },
     ]
 }
 
-function runWithToken(args: string[], { data }: Context): TerminalLine[] {
-    if (args.length === 0) return ['Your token is ready. Try: sudo hire']
-    if (args[0].toLowerCase() !== 'hire') {
-        return [`"${args.join(' ')}" is not in your token's scope. Least privilege, sorry.`]
-    }
-    const email = data.links.find(({ url }) => url.startsWith('mailto:'))
-    return [
-        'Best command you have run all day.',
-        ...(email ? [{ text: `Send ${firstName(data)} the offer letter`, href: email.url }] : []),
-    ]
-}
+// Ignores capitals, punctuation and extra spaces
+const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ +/g, ' ').trim()
+
+const isGivingUp = (text: string) => ['exit', 'cancel', 'quit'].includes(text)
 
 export function runCommand(input: string, context: Context): CommandResult {
     const [name, ...args] = input.trim().split(/\s+/)
