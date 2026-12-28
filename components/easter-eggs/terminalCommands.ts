@@ -180,7 +180,7 @@ function checkPassword(answer: string): CommandResult {
     if (password === 'trust me bro') return [TRUST_REPLIES[Math.floor(Math.random() * TRUST_REPLIES.length)]]
     if (isGivingUp(password)) return ['Fine, keep your secrets.']
     return {
-        lines: ['Wrong password. Hint: it is what people say when they have no proof, bro. (Or type exit.)', 'Password:'],
+        lines: ['Wrong password. Hint: Type "exit" to give up.', 'Password:'],
         onAnswer: checkPassword,
         secret: true,
     }
