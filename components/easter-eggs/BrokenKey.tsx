@@ -68,32 +68,19 @@ const BrokenKey = () => {
   }, [])
 
   return (
-    <div role='status' data-keep-letters className='fixed z-[60] inset-x-4 top-6 flex justify-center pointer-events-none'>
+    <div role='status' data-keep-letters className='fixed z-[60] inset-x-4 bottom-6 flex justify-center pointer-events-none'>
         <AnimatePresence mode='wait'>
             {note && (
                 <motion.p
                     key={note}
-                    initial={{ opacity: 0, y: -16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -16 }}
-                    transition={{ duration: 0.25 }}
-                    className='px-5 py-3 bg-brand text-ink border-2 border-ink text-lg sm:text-xl font-bold whitespace-pre-wrap'
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className='px-4 py-2 rounded-lg border border-neutral-600 bg-ink text-white text-sm whitespace-pre-wrap'
                 >
                     {/* the gaps are the missing letters */}
-                    {note === 'missing' ? 'Now you know how   l ved.' : (
-                        <>
-                            Now I can finally say it:{' '}
-                            <motion.span
-                                initial={{ opacity: 0, y: -28 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.9, type: 'spring', stiffness: 300, damping: 12 }}
-                                className='inline-block'
-                            >
-                                i
-                            </motion.span>
-                            {' '}love you.
-                        </>
-                    )}
+                    {note === 'missing' ? 'Now you know how   l ved.' : 'Finally got a new keyboard.'}
                 </motion.p>
             )}
         </AnimatePresence>
