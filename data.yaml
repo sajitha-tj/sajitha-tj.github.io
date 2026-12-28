@@ -231,8 +231,11 @@ articles:
   # The headings on the articles page. A new article from the feed goes into the first
   # list that has one of its Medium tags, or into "More articles" if none match.
   readingLists:
-    - title: Identity and AI agents
-      tags: [identity, agent-identity, ai-agent, agents, agentic-ai, iam, authentication, authorization, oauth2, oidc]
+    - title: Agentic identity
+      tags: [agentic-identity, agent-identity, ai-agent, ai-agents, agents, agentic-ai]
+
+    - title: Identity and access
+      tags: [identity, iam, identity-management, authentication, authorization, oauth, oauth2, oidc]
 
     - title: Cybersecurity
       tags: [cybersecurity, security, hacking, ethical-hacking, tryhackme, ctf, penetration-testing]
@@ -250,17 +253,17 @@ articles:
     - title: Stop Lending User Tokens to AI Agents. They Need Their Own Identity
       link: https://medium.com/@sajitha-tj/stop-lending-user-tokens-to-ai-agents-they-need-their-own-identity-8bec11fe890a
       date: 2026-12-13
-      list: Identity and AI agents
+      list: Agentic identity
 
     - title: Building Your Own Light-weight Security Token Service (STS)
       link: https://medium.com/@sajitha-tj/building-your-own-light-weight-security-token-service-sts-54b91c692294
       date: 2025-11-29
-      list: Identity and AI agents
+      list: Identity and access
 
     - title: Simplifying Web Application Security with Choreo Managed Authentication
       link: https://medium.com/@sajitha-tj/simplifying-web-application-security-with-choreo-managed-authentication-89b8c2615251
       date: 2025-05-22
-      list: Identity and AI agents
+      list: Identity and access
 
     - title: "Integrating HubSpot CRM Lists with Ballerina: A Developer’s Guide"
       link: https://medium.com/@sajitha-tj/integrating-hubspot-crm-lists-with-ballerina-a-developers-guide-8d9e1bfb1bfa
