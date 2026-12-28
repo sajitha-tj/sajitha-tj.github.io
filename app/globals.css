@@ -32,3 +32,41 @@
         font-size: clamp(64px, 9vw, 120px);
     }
 }
+
+/* Easter egg: the portrait's right eye winks twice */
+.wink-open {
+    animation: wink-open 4.5s step-end both;
+}
+
+.wink-closed {
+    animation: wink-closed 4.5s step-end both;
+}
+
+@keyframes wink-open {
+    0%, 32%, 66% { opacity: 1; }
+    20%, 54% { opacity: 0; }
+}
+
+@keyframes wink-closed {
+    0%, 32%, 66% { opacity: 0; }
+    20%, 54% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wink {
+        animation: wink-tilt 4.5s ease-in-out both;
+    }
+
+    .terminal[open] {
+        animation: terminal-drop 160ms ease-out;
+    }
+}
+
+@keyframes wink-tilt {
+    0%, 14%, 72%, 100% { transform: none; }
+    22%, 62% { transform: rotate(5deg); }
+}
+
+@keyframes terminal-drop {
+    from { transform: translateY(-100%); }
+}
