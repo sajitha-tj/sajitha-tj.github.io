@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import MemorialKey from './MemorialKey'
+import Tombstone, { wobble } from './Tombstone'
 
 // Lengths marked "em" are relative to the font size of the 404, so the game grows with it
 const BALL_RADIUS_EM = 0.115
@@ -15,6 +15,7 @@ const MAX_THROW_SPEED = 3200
 const FLOOR_BOUNCE = 0.68
 const WALL_BOUNCE = 0.7
 const RIM_BOUNCE = 0.55
+const STONE_BOUNCE = 0.7
 // How long the ball hovers while the 0 turns into a hoop
 const HOVER_SECONDS = 0.55
 const BEST_STREAK_KEY = 'hoop-best-streak'
@@ -33,6 +34,7 @@ const HoopGame = () => {
   const zeroRef = useRef<HTMLSpanElement>(null)
   const floorRef = useRef<HTMLDivElement>(null)
   const ballRef = useRef<HTMLDivElement>(null)
+  const stoneRef = useRef<HTMLButtonElement>(null)
   const spinRef = useRef<SVGSVGElement>(null)
   const shadowRef = useRef<HTMLDivElement>(null)
   const [isHoop, setIsHoop] = useState(false)
@@ -46,8 +48,9 @@ const HoopGame = () => {
     const floor = floorRef.current
     const ballElement = ballRef.current
     const spinElement = spinRef.current
+    const stoneElement = stoneRef.current
     const shadow = shadowRef.current
-    if (!stage || !zero || !floor || !ballElement || !spinElement || !shadow) return
+    if (!stage || !zero || !floor || !ballElement || !spinElement || !stoneElement || !shadow) return
 
     let width = 0
     let height = 0
@@ -56,6 +59,7 @@ const HoopGame = () => {
     let ground = 0 // where the centre of the ball is when it lies on the ground
     let middle: Point = { x: 0, y: 0 } // of the 0
     let rimY = 0
+    let stone = { x: 0, top: 0, half: 0 } // the middle, the top and half the width of the tombstone
 
     let ball: Point = { x: 0, y: 0 }
     let velocity: Point = { x: 0, y: 0 }
@@ -131,6 +135,40 @@ const HoopGame = () => {
         }
     }
 
+    // Pushes the ball out of the tombstone, which has straight sides and a round top.
+    // Returns the direction of the push, or nothing when they don't touch.
+    const pushOffStone = (): Point | undefined => {
+        const dx = ball.x - stone.x
+        const roundY = stone.top + stone.half
+        if (ball.y < roundY) {
+            const dy = ball.y - roundY
+            const distance = Math.hypot(dx, dy)
+            const reach = stone.half + radius
+            if (distance >= reach) return
+            const normal = distance ? { x: dx / distance, y: dy / distance } : { x: 0, y: -1 }
+            ball = { x: stone.x + normal.x * reach, y: roundY + normal.y * reach }
+            return normal
+        }
+        if (Math.abs(dx) >= stone.half + radius) return
+        const side = dx < 0 ? -1 : 1
+        ball = { x: stone.x + side * (stone.half + radius), y: ball.y }
+        return { x: side, y: 0 }
+    }
+
+    const bounceOffStone = () => {
+        const normal = pushOffStone()
+        if (!normal) return
+        const speed = velocity.x * normal.x + velocity.y * normal.y
+        if (speed >= 0) return
+        velocity = {
+            x: velocity.x - (1 + STONE_BOUNCE) * speed * normal.x,
+            y: velocity.y - (1 + STONE_BOUNCE) * speed * normal.y,
+        }
+        // Keeps the ball from balancing on the top
+        if (Math.abs(normal.x) < 0.1) velocity.x += normal.x < 0 ? -40 : 40
+        if (speed < -120) wobble(stoneElement)
+    }
+
     const move = (seconds: number) => {
         const before = ball
         velocity.y += GRAVITY * seconds
@@ -143,6 +181,7 @@ const HoopGame = () => {
             else if (!isInNet) bounceOffRim()
         }
         if (isInNet && ball.y > rimY + em * NET_HEIGHT + radius) isInNet = false
+        bounceOffStone()
 
         if (ball.x < radius || ball.x > width - radius) {
             ball.x = Math.min(Math.max(ball.x, radius), width - radius)
@@ -212,6 +251,7 @@ const HoopGame = () => {
         const y = Math.min(Math.max(point.y + grip.y, radius), ground)
         angle += (x - ball.x) / radius / 3
         ball = { x, y }
+        pushOffStone()
         const now = performance.now()
         trail = [...trail.filter(({ time }) => now - time < 90), { ...ball, time: now }]
         render()
@@ -267,12 +307,20 @@ const HoopGame = () => {
             y: zeroBox.top - stageBox.top + zeroBox.height / 2,
         }
         rimY = middle.y - em * RIM.above
+        // Measured on the parent, because the stone itself wobbles
+        const stoneBox = stoneElement.parentElement!.getBoundingClientRect()
+        stone = {
+            x: stoneBox.left - stageBox.left + stoneBox.width / 2,
+            top: stoneBox.top - stageBox.top,
+            half: stoneBox.width / 2,
+        }
 
         for (const element of [ballElement, shadow]) element.style.width = `${radius * 2}px`
         ballElement.style.height = `${radius * 2}px`
         shadow.style.height = `${radius * 0.36}px`
         ball = { x: isFirst ? width - Math.max(24, width * 0.07) - radius : place * width, y: ground }
         ball.x = Math.min(Math.max(ball.x, radius), width - radius)
+        pushOffStone()
         velocity = { x: 0, y: 0 }
         grip = null
         hover = 0
@@ -355,8 +403,8 @@ const HoopGame = () => {
         </main>
 
         <div ref={floorRef} className='relative flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700'>
-            {/* stands at the back of the floor, so the ball rolls past in front of it */}
-            <MemorialKey className='absolute left-[max(24px,7%)] bottom-[82%]' />
+            {/* far enough from the wall for the ball to fit in between */}
+            <Tombstone ref={stoneRef} className='absolute left-[max(48px,9vw)] bottom-[60%]' />
         </div>
         <div ref={shadowRef} aria-hidden className='invisible absolute left-0 top-0 rounded-[50%] bg-black pointer-events-none' />
         {/* before: makes the ball easier to grab on small screens */}
