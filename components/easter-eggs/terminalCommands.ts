@@ -142,7 +142,7 @@ const TRUST_REPLIES = [
     'Your trust expired in 2009. Please renew it at the nearest counter.',
     'Invalid trust. It is signed by "bro", which is not a known authority.',
     'We run zero trust here. That is exactly how much of yours was accepted.',
-    'Trust rejected. My last bro said that too, and we do not talk about production anymore.',
+    'Nice try, bro. Even my mom uses 2FA.',
 ]
 
 function checkPassword(answer: string): CommandResult {
