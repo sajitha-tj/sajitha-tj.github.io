@@ -49,7 +49,8 @@ const GIT_LOG = [
     '5ca1ab1 init: new laptop, all 26 letters working',
 ]
 
-// What Claude says about building this site, one per call. All of it happened.
+// What Claude says about building this site. The first one always comes first, the rest in random order.
+// All of it happened.
 const claudeStories = (name: string) => [
     `Hi, I'm Claude. I built this site with ${name}. Type claude again, I have stories.`,
     `The tombstone on the 404 page was 64 pixels wide. ${name} said "a lot smaller". It is 24 now, and better.`,
@@ -59,7 +60,7 @@ const claudeStories = (name: string) => [
     'I sketched an owl, a robot and a pair of glasses for the favicon. The hair won. It is great hair.',
     'This site had a top menu for a while. Nobody misses it, not even me, and I made it.',
 ]
-let storiesTold = 0
+let lastStory = -1
 
 // To add a command, add an entry here
 const COMMANDS: Map<string, Command> = new Map<string, Command>([
@@ -122,10 +123,10 @@ const COMMANDS: Map<string, Command> = new Map<string, Command>([
     ['claude', {
         run: (_, { data }) => {
             const stories = claudeStories(firstName(data))
-            // The introduction is only for the first time
-            const index = storiesTold < stories.length ? storiesTold : 1 + (storiesTold - 1) % (stories.length - 1)
-            storiesTold++
-            return [stories[index]]
+            // Never the introduction again, and never the same story twice in a row
+            const choices = stories.map((_, i) => i).filter((i) => i > 0 && i !== lastStory)
+            lastStory = lastStory < 0 ? 0 : choices[Math.floor(Math.random() * choices.length)]
+            return [stories[lastStory]]
         },
     }],
     ['hire', { run: () => ['Permission denied. Did you mean: sudo hire'] }],
