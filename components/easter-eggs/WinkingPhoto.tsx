@@ -57,8 +57,13 @@ const WinkingPhoto = ({ src, alt, className }: { src: string; alt: string; class
         : { scale: 0, rotate: 20, transition: { duration: 0.35, ease: [0.6, -0.3, 0.8, 0.3] } }
 
   const glasses = isCalm || showFace
-    ? { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 210, damping: 14, delay: isCalm ? 0 : 0.85 } }
-    : { y: -13, opacity: 0, transition: { delay: 0.35, duration: 0 } }
+    ? { y: 0, fillOpacity: 1, transition: { type: 'spring', stiffness: 210, damping: 14, delay: isCalm ? 0 : 0.85 } }
+    : { y: -13, fillOpacity: 0, transition: { delay: 0.35, duration: 0 } }
+
+  // Twinkles next to the glasses with the second wink
+  const twinkle = showFace
+    ? { scale: [0, 1, 0], rotate: [0, 45, 90], transition: { delay: 2.85, duration: 0.65 } }
+    : { scale: 0, rotate: 0, transition: { duration: 0 } }
 
   return (
     <motion.div
@@ -81,7 +86,7 @@ const WinkingPhoto = ({ src, alt, className }: { src: string; alt: string; class
                 <path d='M21.2 23.2Q23 21.2 24.8 23.2' className='wink-closed fill-none stroke-ink' strokeWidth='0.9' strokeLinecap='round' />
                 <motion.path d={FACE_GLASSES} fillRule='evenodd' initial={false} animate={glasses} />
                 <g transform='translate(30.5 17.5) scale(1.8)'>
-                    <path d={STAR} className='wink-star fill-white' />
+                    <motion.path d={STAR} initial={false} animate={twinkle} className='fill-white' />
                 </g>
             </svg>
         </motion.div>

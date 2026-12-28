@@ -33,10 +33,10 @@
     }
 }
 
-/* Easter egg: the portrait's right eye winks twice, the second time with a sparkle */
-.wink-closed,
-.wink-star {
-    opacity: 0;
+/* Easter egg: the portrait's right eye winks twice. This switches visibility because browsers draw
+   parts with an animated opacity on their own layer, which stays blurry while the face grows. */
+.wink-closed {
+    visibility: hidden;
 }
 
 .wink .wink-open {
@@ -47,24 +47,14 @@
     animation: wink-closed 4.6s step-end both;
 }
 
-.wink .wink-star {
-    animation: wink-star 4.6s ease-in-out both;
-}
-
 @keyframes wink-open {
-    0%, 45%, 73% { opacity: 1; }
-    38%, 62% { opacity: 0; }
+    0%, 45%, 73% { visibility: visible; }
+    38%, 62% { visibility: hidden; }
 }
 
 @keyframes wink-closed {
-    0%, 45%, 73% { opacity: 0; }
-    38%, 62% { opacity: 1; }
-}
-
-@keyframes wink-star {
-    0%, 62% { opacity: 1; transform: scale(0); }
-    68% { opacity: 1; transform: scale(1) rotate(45deg); }
-    76%, 100% { opacity: 1; transform: scale(0) rotate(90deg); }
+    0%, 45%, 73% { visibility: hidden; }
+    38%, 62% { visibility: visible; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
