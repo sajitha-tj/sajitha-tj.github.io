@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import MemorialKey from './MemorialKey'
 
 // Lengths marked "em" are relative to the font size of the 404, so the game grows with it
 const BALL_RADIUS_EM = 0.115
@@ -353,7 +354,10 @@ const HoopGame = () => {
             <a href='/' className='mt-4 text-xs tracking-wider uppercase px-4 py-2 rounded border hover:bg-brand hover:text-ink transition-colors duration-200'>Back to Home</a>
         </main>
 
-        <div ref={floorRef} aria-hidden className='flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700' />
+        <div ref={floorRef} className='relative flex-none h-[max(48px,9svh)] bg-neutral-900 border-t border-neutral-700'>
+            {/* stands at the back of the floor, so the ball rolls past in front of it */}
+            <MemorialKey className='absolute left-[max(24px,7%)] bottom-[82%]' />
+        </div>
         <div ref={shadowRef} aria-hidden className='invisible absolute left-0 top-0 rounded-[50%] bg-black pointer-events-none' />
         {/* before: makes the ball easier to grab on small screens */}
         <div
